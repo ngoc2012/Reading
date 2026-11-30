@@ -96,6 +96,9 @@
       "quote": "déroute des puissances numériques",
       "label": "« Déroute » : défaite totale et désordonnée",
       "explanation": "Au sens propre, la débandade d’une armée ; ici, la défaite complète de camps politiques. Le mot est plus fort que « défaite » : il suggère la fuite.",
+      "syntax": "La richesse syntaxique : « déroute » est un nom nu, sans article, en complément de « puissances numériques » ; le groupe est compact, presque titre de section, et la phrase reste nominale-verbale.",
+      "lexical": "Les nuances lexicales : terme militaire transposé à la politique ; il charge la défaite d’une idée de fuite désordonnée, plus fort que « défaite ».",
+      "reasoning": "L’articulation du raisonnement : la « déroute » du premier paragraphe pose le verdict (les réseaux ne gagnent pas les élections) avant la démonstration qui suit.",
       "example": "Après la déroute de l’équipe, le public quitta le stade en silence."
     },
     {
@@ -104,6 +107,9 @@
       "quote": "leur portée reste limitée",
       "label": "« Portée » au sens figuré : impact, influence",
       "explanation": "Au sens propre, la distance qu’atteint un projectile ; par extension, l’effet réel d’un message ou d’un geste. Le sens varie avec le contexte (la portée d’une loi, d’un geste).",
+      "syntax": "La richesse syntaxique : « leur portée reste limitée » est une phrase attributive courte ; le verbe « rester » marque la persistance de la faiblesse, sans adverbe d’évaluation.",
+      "lexical": "Les nuances lexicales : emprunt au tir, la distance atteinte ; « limitée » est sobre, sans jugement, ce qui donne un ton mesuré.",
+      "reasoning": "L’articulation du raisonnement : la subordonnée « Quand… » pose la condition (confrontation au réel), la phrase en tire la conséquence : impact réduit.",
       "example": "La portée de cette décision dépasse largement le cadre local."
     },
     {
@@ -112,6 +118,9 @@
       "quote": "pas moins de",
       "label": "Locution d’insistance « pas moins de » + quantité",
       "explanation": "Signale un nombre plus élevé qu’on ne l’attend, avec une nuance de surprise. Ici, plus de 6 700 études : le chiffre souligne l’ampleur du champ de recherche.",
+      "syntax": "La richesse syntaxique : « pas moins de » est une locution figée, invariable, suivie d’un nombre ; la négation « pas » porte sur « moins » et produit un sens positif (au moins autant que).",
+      "lexical": "Les nuances lexicales : registre neutre à soutenu ; la tournure gonfle le chiffre et suggère qu’il dépasse l’attente.",
+      "reasoning": "L’articulation du raisonnement : le nombre sert de preuve d’ampleur du champ de recherche ; l’auteur s’appuie sur la quantité comme autorité avant de contester la portée des études.",
       "example": "Le rapport compte pas moins de deux cents pages."
     },
     {
@@ -120,6 +129,9 @@
       "quote": "Les millions de vues ne font pas les millions de voix",
       "label": "Jeu de mots et antithèse (vues / voix)",
       "explanation": "Paronomase : « vues » et « voix » se répondent par leur homophonie. La formule oppose la visibilité numérique (des vues) à l’expression politique (des voix, au sens des suffrages).",
+      "syntax": "La richesse syntaxique : construction parallèle « Les X ne font pas les Y » ; le verbe « faire » est répété et la symétrie porte la chute.",
+      "lexical": "Les nuances lexicales : « vues » (regards en ligne) et « voix » (suffrages) sont homophones ; le jeu oppose visibilité numérique et pouvoir politique réel.",
+      "reasoning": "L’articulation du raisonnement : la formule résume la thèse de la première partie : le nombre d’impressions ne vaut pas le nombre de votes.",
       "example": "Beaucoup de clics ne font pas forcément beaucoup d’électeurs."
     }
   ]

@@ -72,7 +72,7 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px
   <div class="howto">
     <p><b>Cách dùng :</b> đọc bài bên trái, bôi đậm các <span class="hk s">cấu trúc</span> và <span class="hk v">từ vựng</span> đã được phân tích, bấm vào chúng để xem ghi chú bên phải.</p>
     <p>Bấm vào <b>một câu bất kỳ</b> để xem phiên bản tiếng Pháp đơn giản hơn và giải thích tiếng Việt (bấm vào vùng màu trước sẽ ưu tiên ghi chú).</p>
-    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu vào thư mục chứa file HTML (Chrome/Edge, bấm « Choisir le dossier… »).</p>
+    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu ngay trong trình duyệt này (localStorage). Nút « Télécharger .txt » để tải một bản sao.</p>
   </div>
 </header>
 <main>
@@ -82,7 +82,6 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px
 <section class="writer">
   <div class="bar">
     <h2>Ma réécriture</h2>
-    <button id="link-btn">Choisir le dossier…</button>
     <button id="dl-btn">Télécharger .txt</button>
     <button id="prompt-btn">Copier le prompt de correction</button>
     <span id="status"></span>
@@ -265,132 +264,22 @@ $('notes').addEventListener('click', e => {
   document.querySelector(`mark[data-id="${CSS.escape(String(c.dataset.id))}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'});
 });
 
-/* ---------- storage: folder next to the HTML ---------- */
-const FS = 'showDirectoryPicker' in window;
-const ta = $('rewrite'), st = $('status'), linkBtn = $('link-btn');
-const DBKEY = 'dir:' + DATA.id;
+/* ---------- storage: localStorage only, saved on every change ---------- */
+const ta = $('rewrite'), st = $('status');
 const LSKEY = 'draft:' + DATA.id;
-let dir = null, fh = null, ready = false, pending = null, flushing = false;
-
 const say = msg => { st.textContent = msg; };
 
 function lsGet() { try { return localStorage.getItem(LSKEY); } catch { return null; } }
 function lsSet(v) { try { localStorage.setItem(LSKEY, v); } catch {} }
 
-function idb() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open('french-writing', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('kv');
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function kvGet(k) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const q = db.transaction('kv').objectStore('kv').get(k);
-    q.onsuccess = () => res(q.result);
-    q.onerror = () => rej(q.error);
-  });
-}
-async function kvSet(k, v) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const t = db.transaction('kv', 'readwrite');
-    t.objectStore('kv').put(v, k);
-    t.oncomplete = () => res();
-    t.onerror = () => rej(t.error);
-  });
-}
-
-function setLinkUI(state) {
-  linkBtn.disabled = !FS;
-  linkBtn.dataset.state = state;
-  linkBtn.textContent = state === 'linked' ? 'Dossier lié ✓ (changer…)'
-    : state === 'reconnect' ? 'Reconnecter le dossier'
-    : 'Choisir le dossier…';
-}
-
-async function loadFromFolder() {
-  try {
-    fh = await dir.getFileHandle(FILE);
-    ta.value = await (await fh.getFile()).text();
-  } catch {
-    fh = null; // file not created yet
-  }
-}
-
-async function attachFolder(d) {
-  dir = d;
-  ready = true;
-  await loadFromFolder();
-  if (!fh && ta.value) queueSave(ta.value); // create file from local draft
-  setLinkUI('linked');
-  say(`Dossier : « ${dir.name} » — fichier ${FILE}`);
-}
-
-async function restore() {
-  if (!FS) {
-    setLinkUI('none');
-    say('Navigateur sans accès au dossier (utilisez Chrome ou Edge). Brouillon gardé dans ce navigateur.');
-    return;
-  }
-  try {
-    const h = await kvGet(DBKEY);
-    if (!h) return setLinkUI('choose');
-    if ((await h.queryPermission({mode: 'readwrite'})) === 'granted') return attachFolder(h);
-    dir = h;
-    setLinkUI('reconnect');
-    say('Cliquez « Reconnecter le dossier » pour reprendre l\'enregistrement.');
-  } catch {
-    setLinkUI('choose');
-  }
-}
-
-linkBtn.addEventListener('click', async () => {
-  try {
-    if (linkBtn.dataset.state === 'reconnect') {
-      if ((await dir.requestPermission({mode: 'readwrite'})) !== 'granted') return say('Permission refusée.');
-      return attachFolder(dir);
-    }
-    const d = await showDirectoryPicker({mode: 'readwrite', id: 'french-writing'});
-    await kvSet(DBKEY, d);
-    await attachFolder(d);
-  } catch (e) {
-    if (e.name !== 'AbortError') say('Erreur : ' + e.message);
-  }
-});
-
-/* Every change is written immediately; writes are serialized so the last text always wins. */
-function queueSave(text) {
-  pending = text;
-  if (!flushing) { flushing = true; flush(); }
-}
-async function flush() {
-  while (pending !== null) {
-    const text = pending;
-    pending = null;
-    try {
-      fh = fh || await dir.getFileHandle(FILE, {create: true});
-      const w = await fh.createWritable();
-      await w.write(text);
-      await w.close();
-      say(`Enregistré ${new Date().toLocaleTimeString('fr-FR')} → ${FILE}`);
-    } catch (e) {
-      say('Erreur d\'écriture : ' + e.message);
-    }
-  }
-  flushing = false;
-}
+const saved = lsGet();
+if (saved !== null) ta.value = saved;
+say(saved !== null ? 'Brouillon restauré — sauvegarde automatique dans ce navigateur'
+                   : 'Sauvegarde automatique dans ce navigateur');
 
 ta.addEventListener('input', () => {
   lsSet(ta.value);
-  if (!ready) {
-    say(FS ? 'Brouillon local. Cliquez « Choisir le dossier » pour l\'enregistrer en fichier.'
-           : 'Brouillon local (navigateur sans accès au dossier).');
-    return;
-  }
-  queueSave(ta.value);
+  say('Enregistré ' + new Date().toLocaleTimeString('fr-FR'));
 });
 
 $('dl-btn').addEventListener('click', () => {
@@ -458,7 +347,6 @@ renderArticle();
 renderNotes();
 ta.value = lsGet() || '';
 setLinkUI('choose');
-restore();
 })();
 </script>
 </body>

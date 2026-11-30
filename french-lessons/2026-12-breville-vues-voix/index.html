@@ -72,7 +72,7 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px
   <div class="howto">
     <p><b>Cách dùng :</b> đọc bài bên trái, bôi đậm các <span class="hk s">cấu trúc</span> và <span class="hk v">từ vựng</span> đã được phân tích, bấm vào chúng để xem ghi chú bên phải.</p>
     <p>Bấm vào <b>một câu bất kỳ</b> để xem phiên bản tiếng Pháp đơn giản hơn và giải thích tiếng Việt (bấm vào vùng màu trước sẽ ưu tiên ghi chú).</p>
-    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu vào thư mục chứa file HTML (Chrome/Edge, bấm « Choisir le dossier… »).</p>
+    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu ngay trong trình duyệt này (localStorage). Nút « Télécharger .txt » để tải một bản sao.</p>
   </div>
 </header>
 <main>
@@ -82,7 +82,6 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px
 <section class="writer">
   <div class="bar">
     <h2>Ma réécriture</h2>
-    <button id="link-btn">Choisir le dossier…</button>
     <button id="dl-btn">Télécharger .txt</button>
     <button id="prompt-btn">Copier le prompt de correction</button>
     <span id="status"></span>
@@ -90,7 +89,7 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px
   <textarea id="rewrite" placeholder="Réécrivez le texte avec vos propres mots…"></textarea>
 </section>
 
-<script id="lesson-data" type="application/json">{"id": "2026-12-breville-vues-voix", "title": "Les vues, la vie et les voix", "source": {"name": "Le Monde diplomatique", "section": "Mensuel décembre 2026", "date": "2026-12", "url": "https://www.monde-diplomatique.fr/2026/12/BREVILLE/70300"}, "level": "C1–C2", "article": "Quel rôle les réseaux sociaux ont-ils joué dans l’élection de M. Barack Obama en 2008, les « printemps arabes » en 2011, le mouvement des « gilets jaunes » en 2018 ? Le militantisme en ligne peut-il se substituer aux moyens d’action traditionnels ? Entre 2005 et 2023, les chercheurs ont consacré à ces questions pas moins de 6 700 études1. Mais de récentes élections aux États-Unis, au Brésil et en Serbie se dégage une leçon éclairante, quoique peu scientifique dans sa formulation : c’est dans la vie que ça se passe.\n\nLe scrutin américain de novembre 2026 a marqué la déroute des puissances numériques. Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force sur les réseaux sociaux. Ils pouvaient compter sur le soutien de M. Elon Musk, le patron de X, fort de ses 240 millions d’abonnés, sur celui des nouveaux propriétaires américains de TikTok et sur des algorithmes favorisant les contenus conservateurs. Quand les messages martelés en ligne se heurtent aux réalités matérielles, du prix de l’alimentation à celui de l’essence, leur portée reste limitée. Les millions de vues ne font pas les millions de voix.\n\nLa campagne victorieuse de M. Luiz Inácio Lula da Silva a livré un deuxième enseignement : la force des réseaux tient à leur capacité à susciter une mobilisation sur le terrain. Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique de près de onze millions de membres, réunis sur un canal WhatsApp pour contrer la propagande adverse. Mais les « soldats de Lula » étaient surtout invités à agir dans leur entourage immédiat, en convainquant un proche de voter pour lui, ou en organisant des rassemblements populaires et des covoiturages vers les bureaux de vote, avec l’aide notamment des organisations étudiantes, des associations de quartiers et des syndicats, qui disposaient du matériel et du savoir-faire nécessaires. Pour fonctionner, « une mobilisation numérique doit dépasser le cadre de l’écran et se traduire par des liens interpersonnels et des actions collectives », analyse la politiste Ana Paula Pellegrino2. En trois semaines, le président brésilien a renversé la tendance et gagné dix millions de voix.\n\nEn Serbie, enfin, le mouvement étudiant a montré qu’une mobilisation réussie exige proximité et persévérance. Après la tragédie de Novi Sad, en 2024, Instagram a certes servi à relayer les appels à manifester des étudiants. Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base. Souvent urbains, les jeunes militants se sont déplacés dans les petites villes et les campagnes pour discuter avec des électeurs moins acquis à leur cause. « Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts. Ils sont revenus, ils ont dormi chez l’habitant, ils ont mangé ce qu’on leur donnait, et ils ont écouté au moins autant qu’ils ont parlé », explique le sociologue Ivica Mladenović (Contretemps, 4 novembre 2026). La participation a bondi de 10 points par rapport aux précédentes élections législatives, et la Liste étudiante a réalisé une percée spectaculaire en zones rurales.\n\nLes outils numériques peuvent accroître la visibilité d’une cause ou amplifier une mobilisation. Mais la force d’un mouvement se construit dans les rencontres, les discussions, les débats, les repas partagés, les liens de confiance patiemment tissés. Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot.", "annotations": [{"id": 1, "type": "structure", "quote": "quoique peu scientifique dans sa formulation", "label": "« Quoique » + adjectif elliptique (concession)", "explanation": "« Quoique » introduit une concession. Le verbe être est sous-entendu (quoique [cela soit] peu scientifique…), ce qui permet à l’auteur d’admettre une réserve sans alourdir la phrase.", "syntax": "La richesse syntaxique : la subordonnée réduite à un groupe adjectival condense la réserve en quelques mots, et la principale garde toute sa force.", "lexical": "Les nuances lexicales : « peu scientifique » est une formule modeste, presque auto-critique ; « formulation » déplace la critique de la thèse vers la manière de la dire.", "reasoning": "L’articulation du raisonnement : la concession précède l’affirmation décisive (« c’est dans la vie que ça se passe »). Elle désamorce une objection avant de l’emporter."}, {"id": 2, "type": "structure", "quote": "c’est dans la vie que ça se passe", "label": "Phrase clivée (c’est… que) de mise en relief", "explanation": "Tour clivé : le complément de lieu « dans la vie » est isolé entre « c’est » et « que », pour être mis en valeur.", "syntax": "La richesse syntaxique : la structure détache le constituant important et produit un effet de sentence, presque de maxime.", "lexical": "Les nuances lexicales : « ça se passe » est familier et contraste avec le registre soutenu de la phrase ; le ton est celui de l’essayiste qui énonce une évidence.", "reasoning": "L’articulation du raisonnement : cette phrase clôt la discussion sur les élections et annonce le thème central, à savoir la mobilisation concrète plutôt que la visibilité en ligne."}, {"id": 3, "type": "structure", "quote": "Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force", "label": "Participe passé en tête + « pourtant » (concession)", "explanation": "Le participe passé « Défaits » ouvre une proposition au sens concessif : bien que battus, les républicains paraissaient forts. L’adverbe « pourtant » rend la concession explicite.", "syntax": "La richesse syntaxique : le participe condense un fait passé dans une subordonnée implicite, puis la principale fait basculer l’attention vers la contradiction.", "lexical": "Les nuances lexicales : « semblaient » (imparfait de « sembler ») marque une apparence démentie par les faits ; « position de force » est un cliché journalistique que l’auteur reprend à distance.", "reasoning": "L’articulation du raisonnement : la concession pose le paradoxe qui fonde l’argument : la puissance numérique ne garantit pas la victoire électorale."}, {"id": 4, "type": "structure", "quote": "Quand les messages martelés en ligne se heurtent aux réalités matérielles", "label": "Subordonnée temporelle + participe passé épithète (« martelés »)", "explanation": "« Quand » introduit une temporelle à valeur quasi conditionnelle (chaque fois que…). « Martelés » est un participe passé épithète qui fait entendre la répétition insistante des messages.", "syntax": "La richesse syntaxique : la métaphore du marteau est portée par un participe qui s’accorde avec le sujet ; la subordonnée pose le cadre avant le verbe « se heurtent », où le choc est présenté comme une collision.", "lexical": "Les nuances lexicales : « marteler » connote une insistance lourde, parfois propagandiste ; « réalités matérielles » oppose le concret à l’abstraction des images.", "reasoning": "L’articulation du raisonnement : la subordonnée pose la condition de l’échec (la confrontation au réel), qui explique la phrase suivante, « leur portée reste limitée »."}, {"id": 5, "type": "structure", "quote": "Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique", "label": "Infinitif de but + image militaire (« armée numérique »)", "explanation": "L’infinitif « combler » exprime le but de l’action ; la construction place l’enjeu avant le sujet. « Armée numérique » transpose le vocabulaire militaire aux militants en ligne.", "syntax": "La richesse syntaxique : « pour » + infinitif permet d’insérer un complément de but avant l’action principale, ce qui crée une attente qui se résout dans la principale.", "lexical": "Les nuances lexicales : « combler » métaphorise le retard comme un trou à remplir ; « armée » suggère une discipline mobilisée, avec une légère ironie.", "reasoning": "L’articulation du raisonnement : le but (rattraper un retard) justifie la description du moyen, que la phrase suivante nuance : les militants « étaient surtout invités à agir dans leur entourage »."}, {"id": 6, "type": "structure", "quote": "Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts", "label": "« Ne… pas une fois » : négation emphatique, discours rapporté", "explanation": "« Pas une fois » renforce la négation : « jamais une seule fois ». L’incise « entre deux meetings » oppose par contraste un militantisme sporadique à la présence durable.", "syntax": "La richesse syntaxique : l’infinitif « distribuer » complète le verbe de mouvement « venir » (venir + infinitif = but) ; l’incise rythme la phrase et en fait une image.", "lexical": "Les nuances lexicales : « meetings » et « tracts » sont des termes de la vie militante, et le registre oral imite la parole du sociologue cité.", "reasoning": "L’articulation du raisonnement : la négation sert de repoussoir à la phrase suivante « Ils sont revenus » ; le contraste une fois / revenir fonde l’idée de durée."}, {"id": 7, "type": "structure", "quote": "Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base", "label": "Phrase clivée avec relative locative « où »", "explanation": "Même tour clivé, avec un complément de lieu énuméré (trois lieux). « Où » introduit la relative de lieu, et « qu’ils » reprend le sujet dans la seconde partie du clivage.", "syntax": "La richesse syntaxique : l’énumération suivie d’une relative puis du clivage fait monter la tension jusqu’au verbe final ; la longueur de la phrase imite l’accumulation des assemblées.", "lexical": "Les nuances lexicales : « salles paroissiales » et « cours d’immeuble » sont des lieux banals, presque prosaïques, opposés au virtuel des réseaux ; « élargir leur base » est un terme de l’organisation politique.", "reasoning": "L’articulation du raisonnement : le « mais » pivote contre la phrase précédente (« Instagram a certes servi… ») et déplace le centre de gravité de l’argument, du réseau vers le terrain."}, {"id": 8, "type": "structure", "quote": "Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot", "label": "Attribut antéposé « aussi… que » (tour littéraire)", "explanation": "L’attribut « aussi anciens que l’humanité » est placé en tête de phrase, avant le sujet : les réseaux sociaux ne sont pas nouveaux, ils sont aussi vieux que l’humanité.", "syntax": "La richesse syntaxique : l’antéposition détache le sujet et oblige le lecteur à attendre le nom ; la phrase se referme sur une formule idiomatique (« n’ont pas dit leur dernier mot »).", "lexical": "Les nuances lexicales : le démonstratif renforcé « -là » reprend ironiquement l’idée de nouveauté ; « n’ont pas dit leur dernier mot » évoque une lutte qui continue.", "reasoning": "L’articulation du raisonnement : la chute reprend la thèse de l’article : les outils numériques amplifient une mobilisation, mais ce qui fait sa force lui est antérieur."}, {"id": 9, "type": "vocab", "quote": "déroute des puissances numériques", "label": "« Déroute » : défaite totale et désordonnée", "explanation": "Au sens propre, la débandade d’une armée ; ici, la défaite complète de camps politiques. Le mot est plus fort que « défaite » : il suggère la fuite.", "example": "Après la déroute de l’équipe, le public quitta le stade en silence."}, {"id": 10, "type": "vocab", "quote": "leur portée reste limitée", "label": "« Portée » au sens figuré : impact, influence", "explanation": "Au sens propre, la distance qu’atteint un projectile ; par extension, l’effet réel d’un message ou d’un geste. Le sens varie avec le contexte (la portée d’une loi, d’un geste).", "example": "La portée de cette décision dépasse largement le cadre local."}, {"id": 11, "type": "vocab", "quote": "pas moins de", "label": "Locution d’insistance « pas moins de » + quantité", "explanation": "Signale un nombre plus élevé qu’on ne l’attend, avec une nuance de surprise. Ici, plus de 6 700 études : le chiffre souligne l’ampleur du champ de recherche.", "example": "Le rapport compte pas moins de deux cents pages."}, {"id": 12, "type": "vocab", "quote": "Les millions de vues ne font pas les millions de voix", "label": "Jeu de mots et antithèse (vues / voix)", "explanation": "Paronomase : « vues » et « voix » se répondent par leur homophonie. La formule oppose la visibilité numérique (des vues) à l’expression politique (des voix, au sens des suffrages).", "example": "Beaucoup de clics ne font pas forcément beaucoup d’électeurs."}], "help": {}}</script>
+<script id="lesson-data" type="application/json">{"id": "2026-12-breville-vues-voix", "title": "Les vues, la vie et les voix", "source": {"name": "Le Monde diplomatique", "section": "Mensuel décembre 2026", "date": "2026-12", "url": "https://www.monde-diplomatique.fr/2026/12/BREVILLE/70300"}, "level": "C1–C2", "article": "Quel rôle les réseaux sociaux ont-ils joué dans l’élection de M. Barack Obama en 2008, les « printemps arabes » en 2011, le mouvement des « gilets jaunes » en 2018 ? Le militantisme en ligne peut-il se substituer aux moyens d’action traditionnels ? Entre 2005 et 2023, les chercheurs ont consacré à ces questions pas moins de 6 700 études1. Mais de récentes élections aux États-Unis, au Brésil et en Serbie se dégage une leçon éclairante, quoique peu scientifique dans sa formulation : c’est dans la vie que ça se passe.\n\nLe scrutin américain de novembre 2026 a marqué la déroute des puissances numériques. Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force sur les réseaux sociaux. Ils pouvaient compter sur le soutien de M. Elon Musk, le patron de X, fort de ses 240 millions d’abonnés, sur celui des nouveaux propriétaires américains de TikTok et sur des algorithmes favorisant les contenus conservateurs. Quand les messages martelés en ligne se heurtent aux réalités matérielles, du prix de l’alimentation à celui de l’essence, leur portée reste limitée. Les millions de vues ne font pas les millions de voix.\n\nLa campagne victorieuse de M. Luiz Inácio Lula da Silva a livré un deuxième enseignement : la force des réseaux tient à leur capacité à susciter une mobilisation sur le terrain. Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique de près de onze millions de membres, réunis sur un canal WhatsApp pour contrer la propagande adverse. Mais les « soldats de Lula » étaient surtout invités à agir dans leur entourage immédiat, en convainquant un proche de voter pour lui, ou en organisant des rassemblements populaires et des covoiturages vers les bureaux de vote, avec l’aide notamment des organisations étudiantes, des associations de quartiers et des syndicats, qui disposaient du matériel et du savoir-faire nécessaires. Pour fonctionner, « une mobilisation numérique doit dépasser le cadre de l’écran et se traduire par des liens interpersonnels et des actions collectives », analyse la politiste Ana Paula Pellegrino2. En trois semaines, le président brésilien a renversé la tendance et gagné dix millions de voix.\n\nEn Serbie, enfin, le mouvement étudiant a montré qu’une mobilisation réussie exige proximité et persévérance. Après la tragédie de Novi Sad, en 2024, Instagram a certes servi à relayer les appels à manifester des étudiants. Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base. Souvent urbains, les jeunes militants se sont déplacés dans les petites villes et les campagnes pour discuter avec des électeurs moins acquis à leur cause. « Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts. Ils sont revenus, ils ont dormi chez l’habitant, ils ont mangé ce qu’on leur donnait, et ils ont écouté au moins autant qu’ils ont parlé », explique le sociologue Ivica Mladenović (Contretemps, 4 novembre 2026). La participation a bondi de 10 points par rapport aux précédentes élections législatives, et la Liste étudiante a réalisé une percée spectaculaire en zones rurales.\n\nLes outils numériques peuvent accroître la visibilité d’une cause ou amplifier une mobilisation. Mais la force d’un mouvement se construit dans les rencontres, les discussions, les débats, les repas partagés, les liens de confiance patiemment tissés. Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot.", "annotations": [{"id": 1, "type": "structure", "quote": "quoique peu scientifique dans sa formulation", "label": "« Quoique » + adjectif elliptique (concession)", "explanation": "« Quoique » introduit une concession. Le verbe être est sous-entendu (quoique [cela soit] peu scientifique…), ce qui permet à l’auteur d’admettre une réserve sans alourdir la phrase.", "syntax": "La richesse syntaxique : la subordonnée réduite à un groupe adjectival condense la réserve en quelques mots, et la principale garde toute sa force.", "lexical": "Les nuances lexicales : « peu scientifique » est une formule modeste, presque auto-critique ; « formulation » déplace la critique de la thèse vers la manière de la dire.", "reasoning": "L’articulation du raisonnement : la concession précède l’affirmation décisive (« c’est dans la vie que ça se passe »). Elle désamorce une objection avant de l’emporter."}, {"id": 2, "type": "structure", "quote": "c’est dans la vie que ça se passe", "label": "Phrase clivée (c’est… que) de mise en relief", "explanation": "Tour clivé : le complément de lieu « dans la vie » est isolé entre « c’est » et « que », pour être mis en valeur.", "syntax": "La richesse syntaxique : la structure détache le constituant important et produit un effet de sentence, presque de maxime.", "lexical": "Les nuances lexicales : « ça se passe » est familier et contraste avec le registre soutenu de la phrase ; le ton est celui de l’essayiste qui énonce une évidence.", "reasoning": "L’articulation du raisonnement : cette phrase clôt la discussion sur les élections et annonce le thème central, à savoir la mobilisation concrète plutôt que la visibilité en ligne."}, {"id": 3, "type": "structure", "quote": "Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force", "label": "Participe passé en tête + « pourtant » (concession)", "explanation": "Le participe passé « Défaits » ouvre une proposition au sens concessif : bien que battus, les républicains paraissaient forts. L’adverbe « pourtant » rend la concession explicite.", "syntax": "La richesse syntaxique : le participe condense un fait passé dans une subordonnée implicite, puis la principale fait basculer l’attention vers la contradiction.", "lexical": "Les nuances lexicales : « semblaient » (imparfait de « sembler ») marque une apparence démentie par les faits ; « position de force » est un cliché journalistique que l’auteur reprend à distance.", "reasoning": "L’articulation du raisonnement : la concession pose le paradoxe qui fonde l’argument : la puissance numérique ne garantit pas la victoire électorale."}, {"id": 4, "type": "structure", "quote": "Quand les messages martelés en ligne se heurtent aux réalités matérielles", "label": "Subordonnée temporelle + participe passé épithète (« martelés »)", "explanation": "« Quand » introduit une temporelle à valeur quasi conditionnelle (chaque fois que…). « Martelés » est un participe passé épithète qui fait entendre la répétition insistante des messages.", "syntax": "La richesse syntaxique : la métaphore du marteau est portée par un participe qui s’accorde avec le sujet ; la subordonnée pose le cadre avant le verbe « se heurtent », où le choc est présenté comme une collision.", "lexical": "Les nuances lexicales : « marteler » connote une insistance lourde, parfois propagandiste ; « réalités matérielles » oppose le concret à l’abstraction des images.", "reasoning": "L’articulation du raisonnement : la subordonnée pose la condition de l’échec (la confrontation au réel), qui explique la phrase suivante, « leur portée reste limitée »."}, {"id": 5, "type": "structure", "quote": "Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique", "label": "Infinitif de but + image militaire (« armée numérique »)", "explanation": "L’infinitif « combler » exprime le but de l’action ; la construction place l’enjeu avant le sujet. « Armée numérique » transpose le vocabulaire militaire aux militants en ligne.", "syntax": "La richesse syntaxique : « pour » + infinitif permet d’insérer un complément de but avant l’action principale, ce qui crée une attente qui se résout dans la principale.", "lexical": "Les nuances lexicales : « combler » métaphorise le retard comme un trou à remplir ; « armée » suggère une discipline mobilisée, avec une légère ironie.", "reasoning": "L’articulation du raisonnement : le but (rattraper un retard) justifie la description du moyen, que la phrase suivante nuance : les militants « étaient surtout invités à agir dans leur entourage »."}, {"id": 6, "type": "structure", "quote": "Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts", "label": "« Ne… pas une fois » : négation emphatique, discours rapporté", "explanation": "« Pas une fois » renforce la négation : « jamais une seule fois ». L’incise « entre deux meetings » oppose par contraste un militantisme sporadique à la présence durable.", "syntax": "La richesse syntaxique : l’infinitif « distribuer » complète le verbe de mouvement « venir » (venir + infinitif = but) ; l’incise rythme la phrase et en fait une image.", "lexical": "Les nuances lexicales : « meetings » et « tracts » sont des termes de la vie militante, et le registre oral imite la parole du sociologue cité.", "reasoning": "L’articulation du raisonnement : la négation sert de repoussoir à la phrase suivante « Ils sont revenus » ; le contraste une fois / revenir fonde l’idée de durée."}, {"id": 7, "type": "structure", "quote": "Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base", "label": "Phrase clivée avec relative locative « où »", "explanation": "Même tour clivé, avec un complément de lieu énuméré (trois lieux). « Où » introduit la relative de lieu, et « qu’ils » reprend le sujet dans la seconde partie du clivage.", "syntax": "La richesse syntaxique : l’énumération suivie d’une relative puis du clivage fait monter la tension jusqu’au verbe final ; la longueur de la phrase imite l’accumulation des assemblées.", "lexical": "Les nuances lexicales : « salles paroissiales » et « cours d’immeuble » sont des lieux banals, presque prosaïques, opposés au virtuel des réseaux ; « élargir leur base » est un terme de l’organisation politique.", "reasoning": "L’articulation du raisonnement : le « mais » pivote contre la phrase précédente (« Instagram a certes servi… ») et déplace le centre de gravité de l’argument, du réseau vers le terrain."}, {"id": 8, "type": "structure", "quote": "Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot", "label": "Attribut antéposé « aussi… que » (tour littéraire)", "explanation": "L’attribut « aussi anciens que l’humanité » est placé en tête de phrase, avant le sujet : les réseaux sociaux ne sont pas nouveaux, ils sont aussi vieux que l’humanité.", "syntax": "La richesse syntaxique : l’antéposition détache le sujet et oblige le lecteur à attendre le nom ; la phrase se referme sur une formule idiomatique (« n’ont pas dit leur dernier mot »).", "lexical": "Les nuances lexicales : le démonstratif renforcé « -là » reprend ironiquement l’idée de nouveauté ; « n’ont pas dit leur dernier mot » évoque une lutte qui continue.", "reasoning": "L’articulation du raisonnement : la chute reprend la thèse de l’article : les outils numériques amplifient une mobilisation, mais ce qui fait sa force lui est antérieur."}, {"id": 9, "type": "vocab", "quote": "déroute des puissances numériques", "label": "« Déroute » : défaite totale et désordonnée", "explanation": "Au sens propre, la débandade d’une armée ; ici, la défaite complète de camps politiques. Le mot est plus fort que « défaite » : il suggère la fuite.", "syntax": "La richesse syntaxique : « déroute » est un nom nu, sans article, en complément de « puissances numériques » ; le groupe est compact, presque titre de section, et la phrase reste nominale-verbale.", "lexical": "Les nuances lexicales : terme militaire transposé à la politique ; il charge la défaite d’une idée de fuite désordonnée, plus fort que « défaite ».", "reasoning": "L’articulation du raisonnement : la « déroute » du premier paragraphe pose le verdict (les réseaux ne gagnent pas les élections) avant la démonstration qui suit.", "example": "Après la déroute de l’équipe, le public quitta le stade en silence."}, {"id": 10, "type": "vocab", "quote": "leur portée reste limitée", "label": "« Portée » au sens figuré : impact, influence", "explanation": "Au sens propre, la distance qu’atteint un projectile ; par extension, l’effet réel d’un message ou d’un geste. Le sens varie avec le contexte (la portée d’une loi, d’un geste).", "syntax": "La richesse syntaxique : « leur portée reste limitée » est une phrase attributive courte ; le verbe « rester » marque la persistance de la faiblesse, sans adverbe d’évaluation.", "lexical": "Les nuances lexicales : emprunt au tir, la distance atteinte ; « limitée » est sobre, sans jugement, ce qui donne un ton mesuré.", "reasoning": "L’articulation du raisonnement : la subordonnée « Quand… » pose la condition (confrontation au réel), la phrase en tire la conséquence : impact réduit.", "example": "La portée de cette décision dépasse largement le cadre local."}, {"id": 11, "type": "vocab", "quote": "pas moins de", "label": "Locution d’insistance « pas moins de » + quantité", "explanation": "Signale un nombre plus élevé qu’on ne l’attend, avec une nuance de surprise. Ici, plus de 6 700 études : le chiffre souligne l’ampleur du champ de recherche.", "syntax": "La richesse syntaxique : « pas moins de » est une locution figée, invariable, suivie d’un nombre ; la négation « pas » porte sur « moins » et produit un sens positif (au moins autant que).", "lexical": "Les nuances lexicales : registre neutre à soutenu ; la tournure gonfle le chiffre et suggère qu’il dépasse l’attente.", "reasoning": "L’articulation du raisonnement : le nombre sert de preuve d’ampleur du champ de recherche ; l’auteur s’appuie sur la quantité comme autorité avant de contester la portée des études.", "example": "Le rapport compte pas moins de deux cents pages."}, {"id": 12, "type": "vocab", "quote": "Les millions de vues ne font pas les millions de voix", "label": "Jeu de mots et antithèse (vues / voix)", "explanation": "Paronomase : « vues » et « voix » se répondent par leur homophonie. La formule oppose la visibilité numérique (des vues) à l’expression politique (des voix, au sens des suffrages).", "syntax": "La richesse syntaxique : construction parallèle « Les X ne font pas les Y » ; le verbe « faire » est répété et la symétrie porte la chute.", "lexical": "Les nuances lexicales : « vues » (regards en ligne) et « voix » (suffrages) sont homophones ; le jeu oppose visibilité numérique et pouvoir politique réel.", "reasoning": "L’articulation du raisonnement : la formule résume la thèse de la première partie : le nombre d’impressions ne vaut pas le nombre de votes.", "example": "Beaucoup de clics ne font pas forcément beaucoup d’électeurs."}], "help": {}}</script>
 
 <script>
 (() => {
@@ -265,132 +264,22 @@ $('notes').addEventListener('click', e => {
   document.querySelector(`mark[data-id="${CSS.escape(String(c.dataset.id))}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'});
 });
 
-/* ---------- storage: folder next to the HTML ---------- */
-const FS = 'showDirectoryPicker' in window;
-const ta = $('rewrite'), st = $('status'), linkBtn = $('link-btn');
-const DBKEY = 'dir:' + DATA.id;
+/* ---------- storage: localStorage only, saved on every change ---------- */
+const ta = $('rewrite'), st = $('status');
 const LSKEY = 'draft:' + DATA.id;
-let dir = null, fh = null, ready = false, pending = null, flushing = false;
-
 const say = msg => { st.textContent = msg; };
 
 function lsGet() { try { return localStorage.getItem(LSKEY); } catch { return null; } }
 function lsSet(v) { try { localStorage.setItem(LSKEY, v); } catch {} }
 
-function idb() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open('french-writing', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('kv');
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function kvGet(k) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const q = db.transaction('kv').objectStore('kv').get(k);
-    q.onsuccess = () => res(q.result);
-    q.onerror = () => rej(q.error);
-  });
-}
-async function kvSet(k, v) {
-  const db = await idb();
-  return new Promise((res, rej) => {
-    const t = db.transaction('kv', 'readwrite');
-    t.objectStore('kv').put(v, k);
-    t.oncomplete = () => res();
-    t.onerror = () => rej(t.error);
-  });
-}
-
-function setLinkUI(state) {
-  linkBtn.disabled = !FS;
-  linkBtn.dataset.state = state;
-  linkBtn.textContent = state === 'linked' ? 'Dossier lié ✓ (changer…)'
-    : state === 'reconnect' ? 'Reconnecter le dossier'
-    : 'Choisir le dossier…';
-}
-
-async function loadFromFolder() {
-  try {
-    fh = await dir.getFileHandle(FILE);
-    ta.value = await (await fh.getFile()).text();
-  } catch {
-    fh = null; // file not created yet
-  }
-}
-
-async function attachFolder(d) {
-  dir = d;
-  ready = true;
-  await loadFromFolder();
-  if (!fh && ta.value) queueSave(ta.value); // create file from local draft
-  setLinkUI('linked');
-  say(`Dossier : « ${dir.name} » — fichier ${FILE}`);
-}
-
-async function restore() {
-  if (!FS) {
-    setLinkUI('none');
-    say('Navigateur sans accès au dossier (utilisez Chrome ou Edge). Brouillon gardé dans ce navigateur.');
-    return;
-  }
-  try {
-    const h = await kvGet(DBKEY);
-    if (!h) return setLinkUI('choose');
-    if ((await h.queryPermission({mode: 'readwrite'})) === 'granted') return attachFolder(h);
-    dir = h;
-    setLinkUI('reconnect');
-    say('Cliquez « Reconnecter le dossier » pour reprendre l\'enregistrement.');
-  } catch {
-    setLinkUI('choose');
-  }
-}
-
-linkBtn.addEventListener('click', async () => {
-  try {
-    if (linkBtn.dataset.state === 'reconnect') {
-      if ((await dir.requestPermission({mode: 'readwrite'})) !== 'granted') return say('Permission refusée.');
-      return attachFolder(dir);
-    }
-    const d = await showDirectoryPicker({mode: 'readwrite', id: 'french-writing'});
-    await kvSet(DBKEY, d);
-    await attachFolder(d);
-  } catch (e) {
-    if (e.name !== 'AbortError') say('Erreur : ' + e.message);
-  }
-});
-
-/* Every change is written immediately; writes are serialized so the last text always wins. */
-function queueSave(text) {
-  pending = text;
-  if (!flushing) { flushing = true; flush(); }
-}
-async function flush() {
-  while (pending !== null) {
-    const text = pending;
-    pending = null;
-    try {
-      fh = fh || await dir.getFileHandle(FILE, {create: true});
-      const w = await fh.createWritable();
-      await w.write(text);
-      await w.close();
-      say(`Enregistré ${new Date().toLocaleTimeString('fr-FR')} → ${FILE}`);
-    } catch (e) {
-      say('Erreur d\'écriture : ' + e.message);
-    }
-  }
-  flushing = false;
-}
+const saved = lsGet();
+if (saved !== null) ta.value = saved;
+say(saved !== null ? 'Brouillon restauré — sauvegarde automatique dans ce navigateur'
+                   : 'Sauvegarde automatique dans ce navigateur');
 
 ta.addEventListener('input', () => {
   lsSet(ta.value);
-  if (!ready) {
-    say(FS ? 'Brouillon local. Cliquez « Choisir le dossier » pour l\'enregistrer en fichier.'
-           : 'Brouillon local (navigateur sans accès au dossier).');
-    return;
-  }
-  queueSave(ta.value);
+  say('Enregistré ' + new Date().toLocaleTimeString('fr-FR'));
 });
 
 $('dl-btn').addEventListener('click', () => {
@@ -458,7 +347,6 @@ renderArticle();
 renderNotes();
 ta.value = lsGet() || '';
 setLinkUI('choose');
-restore();
 })();
 </script>
 </body>
