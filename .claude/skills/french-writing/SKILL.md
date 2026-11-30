@@ -36,10 +36,22 @@ Scripts live in the project: `/home/minh-ngu/Reading/.claude/skills/french-writi
    and never invent or reconstruct article text.
 3. **Write `lesson.json`** with `articles` (title, source, date, url, text) and `annotations`
    (see the example file). Text can be copied from the `OUT.txt` files; drop footnote lines and bylines.
-4. **Annotate**: 6-10 structures and 4-8 vocab. Quotes = exact substrings inside one paragraph.
-   Structures: concessives, participe présent or passé, inversion, cleft (c’est… que), `loin de`,
-   `alors même que`, `dont`, `ne… pas une fois`. Vocab: abstract, figurative or register-marked words.
-   Each structure gets `explanation` + `syntax` / `lexical` / `reasoning` lenses (see the example).
+4. **Explain every sentence** in `<dir>/explain.json` (same folder as `lesson.json`; schema in
+   `example/explain.example.json`). Cover every sentence that has a hard word or a complex structure;
+   aim for no gaps. One entry per sentence:
+   - `match`: unique substring inside the sentence (build fails if it is not unique).
+   - `fr`: the whole sentence rewritten in simpler French, same meaning. Not a summary, not a fragment.
+   - `vi`: Vietnamese explanation, 2-4 sentences, starting with `Giải thích :`. Say what the sentence
+     means, what the key structure does (concession, cleft, participe, subjonctif…), and the nuance.
+     Never a one-line gloss.
+   - `terms`: every hard word or figurative phrase in the sentence, each `{"term": "…", "vi": "…"}`.
+     Hard = a B2 reader may not know it, or it is used in a literary, figurative, technical or
+     register-marked sense. `term` = the exact form in the text. `vi` = the dictionary sense
+     (lemma if inflected, e.g. `occulter` = infinitif de `occulte`… use the real lemma) plus the
+     meaning in this sentence, in Vietnamese. Example: `occulter` → `che khuất, làm lu mờ (ở đây: không thể che giấu sự trỗi dậy…)`.
+     Never leave a hard word untranslated.
+   Build step reports `with_help` vs `missing`; re-check any sentence with hard words that is missing.
+   The older `annotations` list (structure/vocab notes) is no longer the main output.
 5. **Build**: `python3 SKILL_DIR/build.py <dir>/lesson.json <dir>/index.html`.
    Fix any reported quote, then rebuild.
 6. **Report** the path. Tell the learner: open in Chrome or Edge, click « Choisir le dossier… »,

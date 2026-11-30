@@ -1,0 +1,258 @@
+[
+  {
+    "match": "Quel rôle les réseaux sociaux ont-ils joué",
+    "fr": "Quel a été le rôle des réseaux sociaux dans l’élection de Barack Obama en 2008, dans les « printemps arabes » de 2011 et dans le mouvement des « gilets jaunes » en 2018 ?",
+    "vi": "Giải thích : Câu hỏi mở đầu: mạng xã hội đóng vai trò gì trong bầu cử Obama năm 2008, trong các « mùa xuân Ả Rập » năm 2011 và phong trào « Áo vàng » ở Pháp năm 2018? Câu hỏi này đặt vấn đề cho toàn bài. « ont-ils joué » là đảo ngữ trong câu hỏi, chủ ngữ đại từ đặt sau động từ.",
+    "terms": [
+      {"term": "printemps arabes", "vi": "« mùa xuân Ả Rập »: làn sóng nổi dậy chống chính quyền ở nhiều nước Ả Rập từ năm 2011"},
+      {"term": "gilets jaunes", "vi": "« Áo vàng »: phong trào biểu tình ở Pháp từ cuối 2018, lấy tên từ áo phản quang màu vàng"}
+    ]
+  },
+  {
+    "match": "Le militantisme en ligne peut-il se substituer",
+    "fr": "Peut-on remplacer l’action militante traditionnelle par l’activisme sur internet ?",
+    "vi": "Giải thích : Câu hỏi thứ hai: hoạt động vận động trên mạng có thể thay thế các hình thức đấu tranh truyền thống không? « se substituer à » nghĩa là đứng ra thay thế, ở vị trí của cái khác. Đảo ngữ « peut-il » tương tự câu trên.",
+    "terms": [
+      {"term": "militantisme", "vi": "hoạt động vận động, đấu tranh cho một sự nghiệp chính trị hoặc xã hội"},
+      {"term": "se substituer", "vi": "thay thế, đứng ra làm thay cho"},
+      {"term": "moyens d’action", "vi": "phương thức hành động, cách thức đấu tranh"}
+    ]
+  },
+  {
+    "match": "pas moins de 6 700 études",
+    "fr": "Entre 2005 et 2023, les chercheurs ont publié plus de 6 700 études sur ces questions.",
+    "vi": "Giải thích : Từ 2005 đến 2023, giới nghiên cứu đã dành tới 6 700 công trình cho những câu hỏi này. « pas moins de » nhấn mạnh con số lớn hơn người đọc mong đợi. Số « 1 » sau « études » là chú thích cuối trang của bài báo gốc, không cần đọc.",
+    "terms": [
+      {"term": "consacrer", "vi": "dành (thời gian, công sức) cho việc gì"},
+      {"term": "pas moins de", "vi": "không ít hơn, tới tận (nhấn mạnh số lượng lớn)"},
+      {"term": "études", "vi": "công trình nghiên cứu, bài nghiên cứu"}
+    ]
+  },
+  {
+    "match": "Mais de récentes élections aux États-Unis",
+    "fr": "Mais les récentes élections aux États-Unis, au Brésil et en Serbie montrent une leçon claire, même si elle n’est pas très scientifique dans sa formulation : c’est dans la vie réelle que cela se passe.",
+    "vi": "Giải thích : Nhưng các cuộc bầu cử gần đây ở Mỹ, Brazil và Serbia rút ra một bài học rõ ràng. Dù cách nói không mang tính khoa học lắm, bài học đó là: mọi việc diễn ra trong đời thực. « quoique » + tính từ rút gọn mang nghĩa nhượng bộ (dù rằng). Cấu trúc « c’est… que » đặt « dans la vie » lên đầu để nhấn mạnh.",
+    "terms": [
+      {"term": "se dégage", "vi": "rút ra, nổi lên từ sự việc (ở đây: một bài học được rút ra)"},
+      {"term": "éclairant", "vi": "làm sáng tỏ, giúp hiểu rõ vấn đề"},
+      {"term": "quoique", "vi": "dù rằng, mặc dù (liên từ nhượng bộ)"},
+      {"term": "formulation", "vi": "cách diễn đạt, cách nói"}
+    ]
+  },
+  {
+    "match": "Le scrutin américain de novembre 2026",
+    "fr": "Les élections américaines de novembre 2026 ont été une défaite complète pour les grandes puissances du numérique.",
+    "vi": "Giải thích : Cuộc bầu cử Mỹ tháng 11/2026 đã cho thấy thất bại hoàn toàn của các « cường quốc số ». « a marqué » nghĩa là đánh dấu, ghi lại một bước ngoặt.",
+    "terms": [
+      {"term": "scrutin", "vi": "cuộc bỏ phiếu, đợt bầu cử"},
+      {"term": "déroute", "vi": "thất bại tan tác, rút lui hỗn loạn (mạnh hơn « défaite »)"},
+      {"term": "puissances numériques", "vi": "các thế lực công nghệ số, những tập đoàn mạng lớn"}
+    ]
+  },
+  {
+    "match": "Défaits à la Chambre des représentants",
+    "fr": "Bien que battus à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force sur les réseaux sociaux.",
+    "vi": "Giải thích : Dù thua ở Hạ viện và Thượng viện, đảng Cộng hòa dường như vẫn nắm ưu thế trên mạng xã hội. « Défaits » là phân từ quá khứ đứng đầu câu, mang nghĩa nhượng bộ (bị đánh bại nhưng vẫn…). « pourtant » làm rõ sự tương phản.",
+    "terms": [
+      {"term": "la Chambre des représentants", "vi": "Hạ viện Mỹ"},
+      {"term": "le Sénat", "vi": "Thượng viện Mỹ"},
+      {"term": "position de force", "vi": "thế mạnh, vị thế có ưu thế"},
+      {"term": "semblaient", "vi": "có vẻ, tưởng như (ngụ ý điều đó sau này không đúng)"}
+    ]
+  },
+  {
+    "match": "Ils pouvaient compter sur le soutien",
+    "fr": "Ils pouvaient s’appuyer sur le soutien d’Elon Musk, le propriétaire de X, qui a 240 millions d’abonnés, sur celui des nouveaux propriétaires américains de TikTok et sur des algorithmes qui favorisent les contenus conservateurs.",
+    "vi": "Giải thích : Họ có thể trông cậy vào sự ủng hộ của Elon Musk, chủ của X với 240 triệu người theo dõi; vào các chủ sở hữu mới của TikTok tại Mỹ; và vào các thuật toán đẩy nội dung bảo thủ. « celui » thay cho « le soutien » để tránh lặp từ. « fort de » nghĩa là nhờ có, dựa vào.",
+    "terms": [
+      {"term": "compter sur", "vi": "trông cậy vào, dựa vào"},
+      {"term": "fort de", "vi": "nhờ có, dựa vào (một lợi thế nào đó)"},
+      {"term": "favorisant", "vi": "ưu ái, đẩy lên, tạo điều kiện cho"},
+      {"term": "algorithmes", "vi": "thuật toán, quy tắc máy tính quyết định nội dung nào hiện lên"},
+      {"term": "conservateurs", "vi": "bảo thủ (ở đây: nội dung thiên hữu, bảo thủ về chính trị)"}
+    ]
+  },
+  {
+    "match": "Quand les messages martelés en ligne",
+    "fr": "Quand les messages répétés sans arrêt sur internet se heurtent à la vie concrète, comme le prix de la nourriture ou de l’essence, leur effet reste limité.",
+    "vi": "Giải thích : Khi những thông điệp bị lặp đi lặp lại trên mạng đụng phải thực tế cuộc sống, như giá thực phẩm hay xăng, thì tác động của chúng vẫn hạn chế. « Quand » ở đây nghĩa là « mỗi khi ». « martelés » (phân từ quá khứ) gợi sự lặp đi lặp lại dai dẳng, nặng nề.",
+    "terms": [
+      {"term": "martelés", "vi": "bị nhắc đi nhắc lại dai dẳng, nện đi nện lại (nghĩa bóng, từ « marteler » = đóng búa)"},
+      {"term": "se heurtent", "vi": "va đập, đụng phải, đối đầu"},
+      {"term": "réalités matérielles", "vi": "thực tế vật chất, đời sống hằng ngày"},
+      {"term": "portée", "vi": "tác động, ảnh hưởng (nghĩa bóng, từ « khoảng cách bắn »)"}
+    ]
+  },
+  {
+    "match": "Les millions de vues ne font pas les millions de voix",
+    "fr": "Des millions de vues ne se transforment pas en millions de votes.",
+    "vi": "Giải thích : Hàng triệu lượt xem không biến thành hàng triệu phiếu bầu. Đây là lối chơi chữ: « vues » (lượt xem) và « voix » (tiếng nói, phiếu bầu) phát âm giống nhau. Đây là câu kết của phần mở đầu về các cuộc bầu cử.",
+    "terms": [
+      {"term": "vues", "vi": "lượt xem (trên mạng)"},
+      {"term": "voix", "vi": "tiếng nói; ở đây là phiếu bầu, lá phiếu (chơi chữ với « vues » vì phát âm giống nhau)"},
+      {"term": "ne font pas", "vi": "không tạo ra, không biến thành"}
+    ]
+  },
+  {
+    "match": "La campagne victorieuse de M. Luiz Inácio Lula da Silva",
+    "fr": "La campagne gagnante de Lula da Silva nous apprend une deuxième leçon : la force des réseaux dépend de leur capacité à mobiliser les gens sur le terrain.",
+    "vi": "Giải thích : Chiến dịch thắng cử của Lula da Silva cho thấy bài học thứ hai: sức mạnh của mạng xã hội phụ thuộc vào khả năng kéo người dân vào hành động thực tế. « livrer un enseignement » nghĩa là đưa ra, cho thấy một bài học. « tient à » nghĩa là bắt nguồn từ, phụ thuộc vào.",
+    "terms": [
+      {"term": "victorieuse", "vi": "thắng lợi, giành chiến thắng"},
+      {"term": "livré un deuxième enseignement", "vi": "cho thấy, đưa ra một bài học thứ hai"},
+      {"term": "tient à", "vi": "bắt nguồn từ, phụ thuộc vào"},
+      {"term": "susciter", "vi": "gợi lên, khơi dậy, tạo ra"},
+      {"term": "sur le terrain", "vi": "ở thực địa, trong đời sống thực (đối lập với trên mạng)"}
+    ]
+  },
+  {
+    "match": "Pour combler son retard entre les deux tours",
+    "fr": "Pour rattraper son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique de près de onze millions de membres, réunis sur un canal WhatsApp pour contrer la propagande adverse.",
+    "vi": "Giải thích : Để gỡ lại thế bị bỏ xa sau vòng một, tổng thống đương nhiệm dựa vào một « đội quân số » gần 11 triệu thành viên, tập hợp trên kênh WhatsApp để chống lại tuyên truyền của đối phương. « Pour + động từ nguyên thể » chỉ mục đích. « armée » ở đây là phép ẩn dụ.",
+    "terms": [
+      {"term": "combler (son retard)", "vi": "bù đắp, lấp đầy khoảng cách bị tụt lại"},
+      {"term": "sortant", "vi": "đương nhiệm, đang giữ chức vụ"},
+      {"term": "armée numérique", "vi": "« đội quân số »: phép ẩn dụ chỉ những người tình nguyện hoạt động trên mạng"},
+      {"term": "contrer", "vi": "chống lại, đối phó, phản bác"},
+      {"term": "propagande adverse", "vi": "tuyên truyền của đối thủ"}
+    ]
+  },
+  {
+    "match": "étaient surtout invités à agir dans leur entourage immédiat",
+    "fr": "Mais les « soldats de Lula » étaient surtout invités à agir auprès de leurs proches, par exemple en convainquant un ami de voter pour lui, ou en organisant des rassemblements et des covoiturages vers les bureaux de vote, avec l’aide des étudiants, des associations de quartier et des syndicats, qui avaient le matériel et les compétences nécessaires.",
+    "vi": "Giải thích : Nhưng « những chiến binh của Lula » chủ yếu được khuyến khích hành động trong vòng người thân thiết: thuyết phục một người bạn bỏ phiếu cho ông, hoặc tổ chức tụ họp và đi chung xe tới điểm bỏ phiếu. Họ được hỗ trợ bởi sinh viên, hội khu phố và công đoàn, những tổ chức có sẵn phương tiện và kinh nghiệm. « surtout » nhấn mạnh trọng tâm. « disposaient de » nghĩa là có sẵn.",
+    "terms": [
+      {"term": "soldats", "vi": "« chiến binh »: cách gọi các tình nguyện viên, mang tính tự hào và hơi trang trọng"},
+      {"term": "entourage immédiat", "vi": "vòng người thân, bạn bè gần gũi xung quanh"},
+      {"term": "covoiturages", "vi": "đi chung xe, chia sẻ xe đi lại"},
+      {"term": "rassemblements populaires", "vi": "các cuộc tụ họp đông người của dân thường"},
+      {"term": "syndicats", "vi": "công đoàn, tổ chức đại diện người lao động"},
+      {"term": "savoir-faire", "vi": "kinh nghiệm, kỹ năng thực hành"}
+    ]
+  },
+  {
+    "match": "une mobilisation numérique doit dépasser le cadre de l’écran",
+    "fr": "Pour être efficace, une mobilisation sur internet doit sortir de l’écran et se traduire par des liens entre les personnes et des actions collectives, explique la politologue Ana Paula Pellegrino.",
+    "vi": "Giải thích : Theo nhà khoa học chính trị Ana Paula Pellegrino, để vận động trên mạng có hiệu quả, nó phải vượt ra khỏi màn hình và biến thành quan hệ trực tiếp giữa người với người cùng với các hành động tập thể. « dépasser le cadre de » nghĩa là vượt ra ngoài phạm vi của. « se traduire par » nghĩa là thể hiện thành, dẫn đến.",
+    "terms": [
+      {"term": "politiste", "vi": "nhà khoa học chính trị"},
+      {"term": "dépasser le cadre de", "vi": "vượt ra ngoài phạm vi của"},
+      {"term": "se traduire par", "vi": "biểu hiện thành, dẫn đến kết quả là"},
+      {"term": "liens interpersonnels", "vi": "quan hệ giữa các cá nhân với nhau"}
+    ]
+  },
+  {
+    "match": "En trois semaines, le président brésilien a renversé la tendance",
+    "fr": "En trois semaines, le président brésilien a inversé la tendance et gagné dix millions de voix.",
+    "vi": "Giải thích : Trong ba tuần, tổng thống Brazil đã đảo ngược tình thế và giành thêm 10 triệu phiếu bầu. « renverser la tendance » là đảo ngược xu hướng; động từ mạnh này gợi sự thay đổi lớn và đột ngột.",
+    "terms": [
+      {"term": "renverser (la tendance)", "vi": "đảo ngược, lật ngược (xu hướng, tình thế)"},
+      {"term": "gagné", "vi": "giành được, thu về"}
+    ]
+  },
+  {
+    "match": "le mouvement étudiant a montré qu’une mobilisation réussie exige proximité et persévérance",
+    "fr": "En Serbie, enfin, le mouvement étudiant a montré qu’une mobilisation qui réussit demande d’être proche des gens et de tenir dans la durée.",
+    "vi": "Giải thích : Cuối cùng ở Serbia, phong trào sinh viên cho thấy một cuộc vận động thành công đòi hỏi sự gần gũi với người dân và sự kiên trì. « enfin » đánh dấu ví dụ cuối trong chuỗi ba ví dụ về các nước.",
+    "terms": [
+      {"term": "mouvement étudiant", "vi": "phong trào sinh viên"},
+      {"term": "exige", "vi": "đòi hỏi, yêu cầu"},
+      {"term": "proximité", "vi": "sự gần gũi, quan hệ thân cận với người dân"},
+      {"term": "persévérance", "vi": "sự kiên trì, bền bỉ"}
+    ]
+  },
+  {
+    "match": "Instagram a certes servi à relayer les appels à manifester",
+    "fr": "Après la tragédie de Novi Sad en 2024, Instagram a bien servi à diffuser les appels des étudiants à manifester.",
+    "vi": "Giải thích : Sau thảm kịch Novi Sad năm 2024 (vụ sập mái ga đường sắt khiến nhiều người chết và châm ngòi phong trào), Instagram đúng là đã được dùng để lan truyền lời kêu gọi biểu tình. « certes » thừa nhận một ý đúng trước khi đưa ra ý đối lập, và mở ra « Mais » ở câu sau.",
+    "terms": [
+      {"term": "tragédie", "vi": "thảm kịch, bi kịch (ở đây: vụ sập mái ga Novi Sad năm 2024)"},
+      {"term": "certes", "vi": "đúng là, thực sự (thừa nhận một điều trước khi phản bác)"},
+      {"term": "relayer", "vi": "chuyển tiếp, lan truyền"},
+      {"term": "appels à manifester", "vi": "lời kêu gọi biểu tình, xuống đường"}
+    ]
+  },
+  {
+    "match": "salles paroissiales",
+    "fr": "Mais c’est dans les salles des paroisses, les cours d’immeubles et les parcs publics, où ils ont organisé des milliers de réunions, qu’ils ont élargi leur base.",
+    "vi": "Giải thích : Nhưng chính ở các phòng sinh hoạt giáo xứ, sân chung cư và công viên công cộng, nơi họ tổ chức hàng nghìn buổi họp, mà họ đã mở rộng lực lượng ủng hộ. « c’est… que » nhấn mạnh địa điểm bằng cách đưa lên đầu. « où » dẫn mệnh đề quan hệ chỉ nơi chốn.",
+    "terms": [
+      {"term": "salles paroissiales", "vi": "phòng sinh hoạt của giáo xứ (nhà thờ)"},
+      {"term": "cours d’immeuble", "vi": "sân chung cư, sân trong khu nhà"},
+      {"term": "assemblées", "vi": "buổi họp, hội nghị nhỏ"},
+      {"term": "élargi leur base", "vi": "mở rộng lực lượng ủng hộ, cơ sở quần chúng"}
+    ]
+  },
+  {
+    "match": "Souvent urbains, les jeunes militants",
+    "fr": "Les jeunes militants, souvent citadins, sont allés dans les petites villes et les campagnes pour parler avec des électeurs moins convaincus par leur cause.",
+    "vi": "Giải thích : Các nhà hoạt động trẻ, thường là dân thành thị, đã đến các thị trấn nhỏ và vùng nông thôn để nói chuyện với những cử tri chưa mấy đồng tình với mục tiêu của họ. « Souvent urbains » là vế rút gọn, đứng đầu câu, bổ nghĩa cho chủ ngữ « les jeunes militants ».",
+    "terms": [
+      {"term": "militants", "vi": "nhà hoạt động, người vận động"},
+      {"term": "se sont déplacés", "vi": "đi đến, di chuyển tới"},
+      {"term": "moins acquis à leur cause", "vi": "ít đồng tình, chưa ủng hộ mục tiêu của họ (« acquis » = đã được thuyết phục)"}
+    ]
+  },
+  {
+    "match": "Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts",
+    "fr": "Ils ne sont pas venus une seule fois, entre deux meetings, pour distribuer des tracts.",
+    "vi": "Giải thích : « Họ không đến chỉ một lần, giữa hai buổi mít tinh, để phát tờ rơi. » Đây là lời trích của nhà xã hội học. « ne… pas une fois » là cách phủ định nhấn mạnh, nghĩa là chưa từng một lần. « venir + động từ nguyên thể » chỉ mục đích.",
+    "terms": [
+      {"term": "meetings", "vi": "buổi mít tinh, hội nghị vận động (từ tiếng Anh)"},
+      {"term": "tracts", "vi": "tờ rơi, tờ truyền đơn"},
+      {"term": "ne… pas une fois", "vi": "chưa một lần nào (phủ định nhấn mạnh)"}
+    ]
+  },
+  {
+    "match": "Ils sont revenus, ils ont dormi chez l’habitant",
+    "fr": "Ils sont revenus, ils ont dormi chez les habitants, ils ont mangé ce qu’on leur donnait, et ils ont plus écouté que parlé, explique le sociologue Ivica Mladenović (Contretemps, 4 novembre 2026).",
+    "vi": "Giải thích : « Họ quay lại, ngủ nhờ nhà người dân, ăn những gì được cho, và lắng nghe nhiều hơn là nói », nhà xã hội học Ivica Mladenović giải thích (tạp chí Contretemps, 4/11/2026). Chuỗi động từ liên tiếp tạo nhịp kể chuyện và gợi sự gần gũi. « au moins autant que » nghĩa là ít nhất cũng bằng, so sánh ngang bằng.",
+    "terms": [
+      {"term": "chez l’habitant", "vi": "tại nhà người dân địa phương"},
+      {"term": "dormi chez", "vi": "ngủ nhờ, ngủ tại nhà của"},
+      {"term": "au moins autant qu’ils ont parlé", "vi": "ít nhất cũng nhiều như khi nói (so sánh ngang bằng)"}
+    ]
+  },
+  {
+    "match": "La participation a bondi de 10 points",
+    "fr": "La participation a fortement augmenté, de 10 points par rapport aux élections législatives précédentes, et la Liste étudiante a réalisé une percée spectaculaire dans les zones rurales.",
+    "vi": "Giải thích : Tỷ lệ tham gia bầu cử tăng vọt 10 điểm so với các cuộc bầu cử lập pháp trước, và « Danh sách sinh viên » đạt bước đột phá ngoạn mục ở vùng nông thôn. « et » nối hai ý độc lập.",
+    "terms": [
+      {"term": "bondi", "vi": "nhảy vọt, tăng vọt (đột ngột và mạnh)"},
+      {"term": "élections législatives", "vi": "bầu cử quốc hội (cơ quan lập pháp)"},
+      {"term": "Liste étudiante", "vi": "Danh sách sinh viên (tên một liên danh bầu cử)"},
+      {"term": "percée", "vi": "bước đột phá, thành công bất ngờ"},
+      {"term": "spectaculaire", "vi": "ngoạn mục, gây ấn tượng mạnh"}
+    ]
+  },
+  {
+    "match": "Les outils numériques peuvent accroître la visibilité",
+    "fr": "Les outils numériques peuvent rendre une cause plus visible ou renforcer une mobilisation.",
+    "vi": "Giải thích : Công cụ số có thể làm một mục tiêu được nhiều người biết đến hơn, hoặc khuếch đại một phong trào. Đây là câu thừa nhận lợi ích trước khi phản bác ở câu sau bằng « Mais ».",
+    "terms": [
+      {"term": "accroître", "vi": "làm tăng, nâng cao"},
+      {"term": "visibilité", "vi": "độ được nhìn thấy, mức độ nổi bật"},
+      {"term": "amplifier", "vi": "khuếch đại, làm lan rộng và mạnh hơn"}
+    ]
+  },
+  {
+    "match": "la force d’un mouvement se construit dans les rencontres",
+    "fr": "Mais la force d’un mouvement se bâtit dans les rencontres, les discussions, les débats, les repas partagés et les liens de confiance tissés lentement.",
+    "vi": "Giải thích : Nhưng sức mạnh của một phong trào được xây dựng qua các cuộc gặp gỡ, trao đổi, tranh luận, bữa cơm chung và những mối tin cậy được vun đắp dần dần. Đây là kết luận, nêu lập trường của tác giả. « se construit » (dạng phản thân) nghĩa là được xây dựng, hình thành.",
+    "terms": [
+      {"term": "se construit", "vi": "được xây dựng, hình thành (từ từ, có nền tảng)"},
+      {"term": "rencontres", "vi": "các cuộc gặp gỡ trực tiếp"},
+      {"term": "patiemment tissés", "vi": "được vun đắp một cách kiên nhẫn (nghĩa bóng: « tisser » = dệt, nên từ từ kết nối)"}
+    ]
+  },
+  {
+    "match": "Aussi anciens que l’humanité, ces réseaux sociaux-là",
+    "fr": "Ces réseaux sociaux, aussi anciens que l’humanité, n’ont pas encore fini de jouer leur rôle.",
+    "vi": "Giải thích : Những « mạng xã hội » kiểu này cũ như chính loài người, và vẫn chưa nói lời cuối cùng. Thành ngữ « n’ont pas dit leur dernier mot » nghĩa là vẫn chưa kết thúc, vẫn còn tiếp diễn. Tác giả dùng « -là » và tính từ « anciens » để chơi với ý « mới » của mạng số.",
+    "terms": [
+      {"term": "aussi anciens que", "vi": "cũ ngang với, có từ lâu đời như"},
+      {"term": "réseaux sociaux-là", "vi": "những mạng xã hội kiểu đó (ám chỉ việc gặp mặt trực tiếp, cũ như loài người)"},
+      {"term": "n’ont pas dit leur dernier mot", "vi": "chưa nói lời cuối, chưa kết thúc, vẫn còn tiếp diễn (thành ngữ)"}
+    ]
+  }
+]

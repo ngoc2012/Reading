@@ -1,0 +1,13 @@
+[
+  {
+    "match": "ne saurait occulter la poussée historique",
+    "fr": "Lula gagne avec 51,79 %, mais l’extrême droite progresse fortement.",
+    "vi": "Giải thích : Lula thắng với 51,79% phiếu, nhưng điều đó không thể che khuất việc cực hữu đang tăng trưởng mạnh trong lịch sử. « Ne saurait » + infinitif là cách nói trang trọng, nghĩa là « không thể »; tác giả thừa nhận chiến thắng nhưng cảnh báo rằng nó không làm mờ đi xu hướng lớn hơn.",
+    "terms": [
+      {"term": "saurait", "vi": "conditionnel de « savoir » (ở đây dùng như « pouvoir »): không thể, không có khả năng"},
+      {"term": "occulter", "vi": "che khuất, làm lu mờ, giấu đi (nghĩa bóng: làm người ta không nhìn thấy điều gì)"},
+      {"term": "poussée", "vi": "sự tăng lên mạnh, đợt tăng vọt (ở đây: sự trỗi dậy của cực hữu)"},
+      {"term": "suffrages", "vi": "phiếu bầu, số phiếu (từ trang trọng của « voix »)"}
+    ]
+  }
+]
