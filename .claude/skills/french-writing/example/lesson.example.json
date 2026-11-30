@@ -1,0 +1,22 @@
+{
+  "id": "example-demo",
+  "title": "Exemple (texte fictif, pour le format seulement)",
+  "source": {"name": "Exemple", "section": "Test", "date": "2026-01", "url": ""},
+  "level": "C1–C2",
+  "articles": [
+    {"title": "Titre de l'article", "source": "Journal", "date": "janvier 2026", "url": "https://example.org/a",
+     "text": "Bien qu’il soit tard, la discussion se poursuit, les participants scrutant chaque argument.\n\nLe débat, loin de s’essouffler, gagne en nuance."}
+  ],
+  "annotations": [
+    {"id": 1, "type": "structure", "quote": "Bien qu’il soit tard",
+     "label": "Concessive + subjonctif",
+     "explanation": "Locution concessive qui exige le subjonctif.",
+     "syntax": "La richesse syntaxique : subordonnée placée en tête, qui pose le cadre avant l’action.",
+     "lexical": "Les nuances lexicales : registre neutre-soutenu.",
+     "reasoning": "L’articulation du raisonnement : concession, puis la principale affirme malgré l’obstacle."},
+    {"id": 2, "type": "vocab", "quote": "scrutant",
+     "label": "scruter",
+     "explanation": "Examiner avec une attention minutieuse.",
+     "example": "Scruter l’horizon."}
+  ]
+}

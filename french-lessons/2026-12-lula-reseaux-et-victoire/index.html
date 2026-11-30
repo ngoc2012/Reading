@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier d'écriture</title>
+<style>
+:root{--bg:#f7f4ec;--fg:#23211d;--muted:#6e675a;--line:#ddd6c4;--card:#ffffff;--accent:#8a3b12;--hl:#f7e7b4;--hl-on:#f0c75e}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#191815;--fg:#e9e5dc;--muted:#a09a88;--line:#3b3831;--card:#22201c;--accent:#e8a072;--hl:#4b3d19;--hl-on:#7d6420}
+}
+:root[data-theme="dark"]{--bg:#191815;--fg:#e9e5dc;--muted:#a09a88;--line:#3b3831;--card:#22201c;--accent:#e8a072;--hl:#4b3d19;--hl-on:#7d6420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+header{max-width:1280px;margin:0 auto;padding:24px 16px 4px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.meta{color:var(--muted);font-size:.9rem}
+.meta a{color:var(--accent)}
+.howto{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;font:.92rem/1.55 system-ui,sans-serif;color:var(--fg)}
+.howto p{margin:4px 0}
+.howto .hk{padding:1px 6px;border-radius:3px;color:#111}
+.howto .hk.s{background:#b9dcf5}
+.howto .hk.v{background:#c9eec0}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:16px}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+#article p{margin:0 0 1em;text-align:justify}
+/* highlighted passages: fixed colours (dark text) so they read well in both themes */
+mark{color:#111;border-radius:3px;cursor:pointer;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark[data-type="structure"]{background:#b9dcf5;box-shadow:inset 0 -2px #1f6fb2}
+mark[data-type="vocab"]{background:#c9eec0;box-shadow:inset 0 -2px #2f8a3a}
+mark.on{outline:2px solid #e08a1e}
+mark::after{content:attr(data-id);font:700 .6rem system-ui,sans-serif;vertical-align:super;margin-left:2px;color:#333}
+.legend{font:.85rem system-ui,sans-serif;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.legend span{padding:2px 8px;border-radius:4px;color:#111}
+.legend .s{background:#b9dcf5;box-shadow:inset 0 -2px #1f6fb2}
+.legend .v{background:#c9eec0;box-shadow:inset 0 -2px #2f8a3a}
+/* sentences: help cursor; highlighted structures (mark) keep the pointer and take priority */
+.sent{cursor:help}
+mark{cursor:pointer}
+#pop{position:fixed;z-index:50;max-width:380px;max-height:50vh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:.95rem/1.5 system-ui,sans-serif}
+#pop .x{float:right;padding:0 8px;line-height:1.3;font-size:1.1rem}
+#pop blockquote{margin:6px 0;font-family:Georgia,serif;font-style:italic;color:var(--muted)}
+#pop .fr,#pop .vi{margin:6px 0}
+#pop .vi{color:var(--muted)}
+#pop .terms{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+#pop .terms li{margin:3px 0}
+#notes{max-height:80vh;overflow:auto}
+@media (min-width:861px){#notes{position:sticky;top:12px;max-height:calc(100vh - 24px)}}
+.card{border-left:3px solid var(--accent);padding:6px 12px;margin:0 0 16px;border-radius:0 6px 6px 0;cursor:pointer}
+.card.on{background:var(--hl)}
+.tag{font:600 .72rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.card h3{margin:4px 0;font-size:1.05rem}
+.card blockquote{margin:6px 0;font-style:italic;color:var(--muted)}
+.card p{margin:4px 0}
+.lens{font-size:.95rem}
+.lens b{color:var(--accent)}
+.writer{max-width:1280px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar h2{font-size:1.2rem;margin:0 auto 0 0}
+button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover:not(:disabled){background:var(--accent);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+#status{font:.85rem system-ui,sans-serif;color:var(--muted);flex-basis:100%}
+textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);resize:vertical}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="howto">
+    <p><b>Cách dùng :</b> đọc bài bên trái, bôi đậm các <span class="hk s">cấu trúc</span> và <span class="hk v">từ vựng</span> đã được phân tích, bấm vào chúng để xem ghi chú bên phải.</p>
+    <p>Bấm vào <b>một câu bất kỳ</b> để xem phiên bản tiếng Pháp đơn giản hơn và giải thích tiếng Việt (bấm vào vùng màu trước sẽ ưu tiên ghi chú).</p>
+    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu vào thư mục chứa file HTML (Chrome/Edge, bấm « Choisir le dossier… »).</p>
+  </div>
+</header>
+<main>
+  <section class="panel" id="article" aria-label="Article"></section>
+  <aside class="panel" id="notes" aria-label="Notes"></aside>
+</main>
+<section class="writer">
+  <div class="bar">
+    <h2>Ma réécriture</h2>
+    <button id="link-btn">Choisir le dossier…</button>
+    <button id="dl-btn">Télécharger .txt</button>
+    <button id="prompt-btn">Copier le prompt de correction</button>
+    <span id="status"></span>
+  </div>
+  <textarea id="rewrite" placeholder="Réécrivez le texte avec vos propres mots…"></textarea>
+</section>
+
+<script id="lesson-data" type="application/json">{"id": "2026-12-lula-reseaux-et-victoire", "title": "Lula, les réseaux et la vie", "source": {"name": "Le Monde diplomatique", "section": "Décembre 2026", "date": "2026-12", "url": "https://www.monde-diplomatique.fr/2026/12/CLOTEAU/70243"}, "level": "C1–C2", "annotations": [{"id": 1, "type": "structure", "quote": "quoique peu scientifique dans sa formulation", "label": "« Quoique » + adjectif elliptique (concession)", "explanation": "« Quoique » introduit une concession. Le verbe être est sous-entendu (quoique [cela soit] peu scientifique…), ce qui permet à l’auteur d’admettre une réserve sans alourdir la phrase.", "syntax": "La richesse syntaxique : la subordonnée réduite à un groupe adjectival condense la réserve en quelques mots, et la principale garde toute sa force.", "lexical": "Les nuances lexicales : « peu scientifique » est une formule modeste, presque auto-critique ; « formulation » déplace la critique de la thèse vers la manière de la dire.", "reasoning": "L’articulation du raisonnement : la concession précède l’affirmation décisive (« c’est dans la vie que ça se passe »). Elle désamorce une objection avant de l’emporter."}, {"id": 2, "type": "structure", "quote": "c’est dans la vie que ça se passe", "label": "Phrase clivée (c’est… que) de mise en relief", "explanation": "Tour clivé : le complément de lieu « dans la vie » est isolé entre « c’est » et « que », pour être mis en valeur.", "syntax": "La richesse syntaxique : la structure détache le constituant important et produit un effet de sentence, presque de maxime.", "lexical": "Les nuances lexicales : « ça se passe » est familier et contraste avec le registre soutenu de la phrase ; le ton est celui de l’essayiste qui énonce une évidence.", "reasoning": "L’articulation du raisonnement : cette phrase clôt la discussion sur les élections et annonce le thème central, à savoir la mobilisation concrète plutôt que la visibilité en ligne."}, {"id": 3, "type": "structure", "quote": "Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force", "label": "Participe passé en tête + « pourtant » (concession)", "explanation": "Le participe passé « Défaits » ouvre une proposition au sens concessif : bien que battus, les républicains paraissaient forts. L’adverbe « pourtant » rend la concession explicite.", "syntax": "La richesse syntaxique : le participe condense un fait passé dans une subordonnée implicite, puis la principale fait basculer l’attention vers la contradiction.", "lexical": "Les nuances lexicales : « semblaient » (imparfait de « sembler ») marque une apparence démentie par les faits ; « position de force » est un cliché journalistique que l’auteur reprend à distance.", "reasoning": "L’articulation du raisonnement : la concession pose le paradoxe qui fonde l’argument : la puissance numérique ne garantit pas la victoire électorale."}, {"id": 4, "type": "structure", "quote": "Quand les messages martelés en ligne se heurtent aux réalités matérielles", "label": "Subordonnée temporelle + participe passé épithète (« martelés »)", "explanation": "« Quand » introduit une temporelle à valeur quasi conditionnelle (chaque fois que…). « Martelés » est un participe passé épithète qui fait entendre la répétition insistante des messages.", "syntax": "La richesse syntaxique : la métaphore du marteau est portée par un participe qui s’accorde avec le sujet ; la subordonnée pose le cadre avant le verbe « se heurtent », où le choc est présenté comme une collision.", "lexical": "Les nuances lexicales : « marteler » connote une insistance lourde, parfois propagandiste ; « réalités matérielles » oppose le concret à l’abstraction des images.", "reasoning": "L’articulation du raisonnement : la subordonnée pose la condition de l’échec (la confrontation au réel), qui explique la phrase suivante, « leur portée reste limitée »."}, {"id": 5, "type": "structure", "quote": "Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique", "label": "Infinitif de but + image militaire (« armée numérique »)", "explanation": "L’infinitif « combler » exprime le but de l’action ; la construction place l’enjeu avant le sujet. « Armée numérique » transpose le vocabulaire militaire aux militants en ligne.", "syntax": "La richesse syntaxique : « pour » + infinitif permet d’insérer un complément de but avant l’action principale, ce qui crée une attente qui se résout dans la principale.", "lexical": "Les nuances lexicales : « combler » métaphorise le retard comme un trou à remplir ; « armée » suggère une discipline mobilisée, avec une légère ironie.", "reasoning": "L’articulation du raisonnement : le but (rattraper un retard) justifie la description du moyen, que la phrase suivante nuance : les militants « étaient surtout invités à agir dans leur entourage »."}, {"id": 6, "type": "structure", "quote": "Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts", "label": "« Ne… pas une fois » : négation emphatique, discours rapporté", "explanation": "« Pas une fois » renforce la négation : « jamais une seule fois ». L’incise « entre deux meetings » oppose par contraste un militantisme sporadique à la présence durable.", "syntax": "La richesse syntaxique : l’infinitif « distribuer » complète le verbe de mouvement « venir » (venir + infinitif = but) ; l’incise rythme la phrase et en fait une image.", "lexical": "Les nuances lexicales : « meetings » et « tracts » sont des termes de la vie militante, et le registre oral imite la parole du sociologue cité.", "reasoning": "L’articulation du raisonnement : la négation sert de repoussoir à la phrase suivante « Ils sont revenus » ; le contraste une fois / revenir fonde l’idée de durée."}, {"id": 7, "type": "structure", "quote": "Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base", "label": "Phrase clivée avec relative locative « où »", "explanation": "Même tour clivé, avec un complément de lieu énuméré (trois lieux). « Où » introduit la relative de lieu, et « qu’ils » reprend le sujet dans la seconde partie du clivage.", "syntax": "La richesse syntaxique : l’énumération suivie d’une relative puis du clivage fait monter la tension jusqu’au verbe final ; la longueur de la phrase imite l’accumulation des assemblées.", "lexical": "Les nuances lexicales : « salles paroissiales » et « cours d’immeuble » sont des lieux banals, presque prosaïques, opposés au virtuel des réseaux ; « élargir leur base » est un terme de l’organisation politique.", "reasoning": "L’articulation du raisonnement : le « mais » pivote contre la phrase précédente (« Instagram a certes servi… ») et déplace le centre de gravité de l’argument, du réseau vers le terrain."}, {"id": 8, "type": "structure", "quote": "Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot", "label": "Attribut antéposé « aussi… que » (tour littéraire)", "explanation": "L’attribut « aussi anciens que l’humanité » est placé en tête de phrase, avant le sujet : les réseaux sociaux ne sont pas nouveaux, ils sont aussi vieux que l’humanité.", "syntax": "La richesse syntaxique : l’antéposition détache le sujet et oblige le lecteur à attendre le nom ; la phrase se referme sur une formule idiomatique (« n’ont pas dit leur dernier mot »).", "lexical": "Les nuances lexicales : le démonstratif renforcé « -là » reprend ironiquement l’idée de nouveauté ; « n’ont pas dit leur dernier mot » évoque une lutte qui continue.", "reasoning": "L’articulation du raisonnement : la chute reprend la thèse de l’article : les outils numériques amplifient une mobilisation, mais ce qui fait sa force lui est antérieur."}, {"id": 9, "type": "vocab", "quote": "déroute des puissances numériques", "label": "« Déroute » : défaite totale et désordonnée", "explanation": "Au sens propre, la débandade d’une armée ; ici, la défaite complète de camps politiques. Le mot est plus fort que « défaite » : il suggère la fuite.", "example": "Après la déroute de l’équipe, le public quitta le stade en silence."}, {"id": 10, "type": "vocab", "quote": "leur portée reste limitée", "label": "« Portée » au sens figuré : impact, influence", "explanation": "Au sens propre, la distance qu’atteint un projectile ; par extension, l’effet réel d’un message ou d’un geste. Le sens varie avec le contexte (la portée d’une loi, d’un geste).", "example": "La portée de cette décision dépasse largement le cadre local."}, {"id": 11, "type": "vocab", "quote": "pas moins de", "label": "Locution d’insistance « pas moins de » + quantité", "explanation": "Signale un nombre plus élevé qu’on ne l’attend, avec une nuance de surprise. Ici, plus de 6 700 études : le chiffre souligne l’ampleur du champ de recherche.", "example": "Le rapport compte pas moins de deux cents pages."}, {"id": 12, "type": "vocab", "quote": "Les millions de vues ne font pas les millions de voix", "label": "Jeu de mots et antithèse (vues / voix)", "explanation": "Paronomase : « vues » et « voix » se répondent par leur homophonie. La formule oppose la visibilité numérique (des vues) à l’expression politique (des voix, au sens des suffrages).", "example": "Beaucoup de clics ne font pas forcément beaucoup d’électeurs."}, {"type": "structure", "quote": "Loin de tempérer ses propos pour rassurer l’électorat", "label": "« Loin de » + infinitif (opposition)", "explanation": "« Loin de » + infinitif exprime le contraire de ce qu’on attend : au lieu d’adoucir son discours, Bolsonaro le durcit. Tour soutenu, typique de la presse d’analyse.", "syntax": "La richesse syntaxique : l’infinitif « tempérer » suivi de « pour rassurer » enchaîne l’action et son but dans une seule construction, qui oppose deux attitudes.", "lexical": "Les nuances lexicales : « tempérer » (adoucir un propos) est plus précis que « modérer » ; « rassurer l’électorat » suggère une stratégie calculée.", "reasoning": "L’articulation du raisonnement : le tour pose une attente déçue, qui prépare la suite : le durcissement sur la sécurité et le droit du travail.", "id": 13}, {"type": "structure", "quote": "Pressés par la rue et l’échéance du second tour, M. Bolsonaro et ses alliés finissent par voter cette réforme", "label": "Participe passé en tête (cause) + « finir par »", "explanation": "« Pressés » est un participe passé en tête qui indique la cause : la pression de la rue et l’échéance électorale forcent la main. « Finir par » marque un aboutissement obtenu après résistance.", "syntax": "La richesse syntaxique : le participe condense deux causes coordonnées ; le sujet n’arrive qu’après, ce qui retarde l’information et renforce l’effet de surprise.", "lexical": "Les nuances lexicales : « finir par » laisse entendre une capitulation sans l’avouer ; « l’échéance » (une date limite) est un terme repris ici dans un sens figuré.", "reasoning": "L’articulation du raisonnement : la cause explique le revirement ; la suite (« qu’ils auront combattue jusqu’aux derniers jours ») souligne l’ironie de ce retournement.", "id": 14}, {"type": "vocab", "quote": "Le spectre du retour d’un bolsonarisme plus radical", "label": "« Spectre » au sens figuré : menace diffuse", "explanation": "Au sens propre, un fantôme ; ici, une menace qui hante le débat politique sans se réaliser encore. Ne pas confondre avec « spectre » au sens scientifique (gamme de fréquences).", "example": "Le spectre de la crise hante encore les marchés.", "id": 15}, {"type": "vocab", "quote": "Deux défis de taille", "label": "« De taille » : important, considérable", "explanation": "Locution adjectivale qui signifie « important, considérable ». Elle s’emploie surtout avec « défi » ou « problème ». Attention : elle ne renvoie pas à la taille physique.", "example": "Ce projet pose un problème de taille.", "id": 16}], "article": "Lula, les raisons d’une victoire — Le Monde diplomatique, décembre 2026\n\n« Virada » ou « remontada » – autrement dit, « remontée ». Ces deux termes empruntés au vocabulaire du football ont peuplé les titres de la presse internationale pour décrire la performance électorale réalisée le 25 octobre dernier (date du second tour du scrutin présidentiel) par M. Luiz Inácio Lula da Silva (ou « Lula »).\n\nLe président sortant, donné perdant par la plupart des sondages face à M. Flávio Bolsonaro, a recueilli, au terme de trois semaines de campagne, plus de dix millions de voix supplémentaires par rapport au premier tour du 4 octobre. Mais sa victoire, avec 51,79 % des suffrages, ne saurait occulter la poussée historique de l’extrême droite.\n\nLors de ces élections générales, les Brésiliens étaient également appelés à renouveler la Chambre des députés, deux tiers du Sénat, ainsi que l’ensemble des assemblées législatives et des exécutifs des États fédérés. Le Parti libéral (PL, extrême droite) de M. Bolsonaro et ses alliés disposent désormais du groupe parlementaire le plus important au sein du Congrès. Le PL dirige également six des vingt-sept États, et une majorité d’entre eux avec ses alliés de droite et de centre droit.\n\nComment, dans ce contexte, expliquer l’« exception Lula » ? Pour nombre d’observateurs, la clé de ce tour de force résiderait dans une décision stratégique majeure prise par l’état-major de campagne au soir de la défaite du premier tour. Ce dernier aurait choisi de changer radicalement d’approche, en plaçant les réseaux sociaux au cœur de la bataille contre M. Bolsonaro et l’extrême droite. Au centre du dispositif, la désormais fameuse chaîne WhatsApp « Exército do Lula » (« L’armée de Lula »), dont le nombre de membres est passé de 50 000 à 11 millions en l’espace des trois semaines ayant séparé les deux tours. Une initiative lancée par André Janones, jeune député de l’État du Minas Gerais.\n\nLa victoire s’enracine pourtant dans des dynamiques sociales plus profondes, liées aux mutations du marché du travail et à l’émergence de nouveaux mouvements sociaux. Elle tient également au choc provoqué par la plus forte poussée de l’extrême droite depuis la fin de la dictature militaire, en 1985.\n\nLe 14 octobre, à onze jours du second tour, la coalition présidentielle arrache au Sénat l’approbation d’une réduction historique du temps de travail. C’est la première fois depuis l’adoption de la Constitution, en 1988. Cette réforme met fin à la semaine de quarante-quatre heures réparties sur six jours consécutifs (le système « 6× »), au profit de quarante heures réparties sur cinq jours, garantissant deux jours de repos au lieu d’un seul. Cette nouvelle réglementation s’applique à un tiers des travailleurs brésiliens, dans un pays où près de quatre actifs sur dix évoluent dans le secteur informel, sans contrat ni protection sociale.\n\nFruit des mobilisations impulsées par le mouvement Vida Além do Trabalho (« Une vie au-delà du travail », ou VAT), cette victoire est née en dehors des appareils politiques et syndicaux. Créé en 2023, le VAT a reçu le soutien des acteurs engagés dans la défense du droit à la terre et au logement, des organisations féministes, qui ont été rejoints dans un second temps par les partis de gauche et des syndicats.\n\nEn septembre 2023, M. Rick Azevedo, un jeune homme noir employé dans une pharmacie de Rio de Janeiro – élu en 2026 député du Parti socialisme et liberté (PSOL), situé à gauche de la formation de Lula, le Parti des travailleurs (PT) – publie sur TikTok une vidéo devenue virale. Il y appelle les Brésiliens à se révolter contre le système « 6× », qu’il qualifie de « régime esclavagiste ». Selon lui, ce dernier épuise la population, la prive de son temps de loisirs et de vie familiale. L’intervention fait mouche, et la formule trouve rapidement un large écho. Car si tout le monde n’est pas directement soumis à ce cadre légal de travail, chacun connaît un proche qui l’est.\n\nLa trajectoire de M. Azevedo est celle de millions de Brésiliens issus des catégories précarisées, contraints de cumuler emplois formels et informels, peu qualifiés et mal payés. Fort de son premier succès d’audience, le jeune homme lance une pétition en ligne exigeant l’abolition du système, qui recueille plusieurs millions de signatures. Des groupes WhatsApp et Telegram se multiplient pour la relayer. Des mobilisations s’organisent dans tout le pays : distributions de tracts, réunions publiques, diffusion de la pétition. Le mouvement est lancé et se poursuit jusqu’à l’approbation de la réforme devant le Sénat.\n\nPendant trois ans, des millions de personnes se sont rassemblées autour d’une cause que chaque individu ou collectif a investie en fonction de ses préoccupations propres : préservation de la vie familiale, partage du travail, amélioration de la productivité, relance de l’économie par la libération de temps pour les loisirs, réduction des embouteillages en ville, etc.\n\nCe mouvement se distingue tant par sa nature que par ses formes et sa durée. Il est mené par des travailleurs précarisés des secteurs des services et du commerce, pour lesquels l’action collective demeure difficile, mais il porte également une revendication qui dépasse les logiques catégorielles : la conquête d’un nouveau droit, pour tous. Le fait que cette mobilisation ait émergé en dehors des partis et des syndicats ne doit rien au hasard. Les centrales syndicales, davantage implantées au sein des fractions stables du salariat (services publics, industrie, transports, banques), peinent à représenter les travailleurs les plus précaires. De son côté, le PT s’est progressivement éloigné du programme de conquêtes sociales qu’il défendait au début des années 1980, même s’il a mis en œuvre des politiques reconnues en matière de lutte contre la pauvreté et la faim.\n\nRevenues aux affaires, la droite en 2016 puis, à partir de 2019, l’extrême droite ont aggravé la précarisation du travail à travers une série de réformes : libéralisation de la sous-traitance, instauration de contrats dits « zéro heure », ne garantissant ni durée minimum de travail ni horaires fixes, affaiblissement des syndicats, baisse des retraites. Lorsque le PT reprend le pouvoir en 2023, il doit composer avec un Congrès où, pour la première fois depuis la fin de la dictature, les partis de droite détiennent la majorité absolue dans les deux Chambres.\n\nDans ces conditions, le principal relais parlementaire du mouvement contre le « 6× » s’appelle M me Erika Hilton. Jeune députée noire et transgenre, membre du PSOL, elle porte, dès mai 2024, une proposition d’amendement constitutionnel visant à instaurer la semaine de quatre jours. Le PT et les centrales syndicales ne se rallient à l’initiative qu’un an plus tard, débordés par leur gauche et poussés par les mobilisations de rue.\n\nSoutenant tardivement le projet, le gouvernement de Lula choisit d’en promouvoir les mérites en mettant en avant le temps supplémentaire libéré pour la famille et la vie religieuse. L’objectif est de gagner le soutien des élus évangéliques du Congrès. Représentant près du tiers de la population, ce groupe confessionnel est particulièrement implanté dans les segments racisés et précaires des classes populaires. Son poids ne cesse de croître au sein du pouvoir législatif, où les parlementaires se réclamant de cette religion constituent un réseau puissant : transpartisan, le Front parlementaire évangélique (FPE) rassemble ainsi 42 % des députés.\n\nPressés par la rue et l’échéance du second tour, M. Bolsonaro et ses alliés finissent par voter cette réforme qu’ils auront combattue jusqu’aux derniers jours, alors que deux Brésiliens sur trois la réclamaient. Cette victoire sur le fil est sans précédent dans l’histoire récente du Brésil. Elle a renforcé le repositionnement de la campagne de la coalition présidentielle sur la défense des intérêts des classes populaires, du rôle protecteur de l’État, des services publics et de la démocratie.\n\nPour renverser la vapeur, de nombreuses actions ont été organisées spontanément à travers le pays (manifestations, actions de rue, tractages, porte-à-porte, etc.). L’équipe de campagne de Lula a appelé à plusieurs rassemblements sur l’ensemble du territoire. La « Marche pour la démocratie » organisée à São Paulo le 11 octobre a réuni, selon les organisateurs, un million de personnes, un ordre de grandeur inédit depuis dix ans.\n\nLe 15 octobre, le gouvernement fait adopter par le Congrès un programme d’aides financières et de désendettement (Prospera Mei) destiné à près de quatre millions de micro-entrepreneurs. Ce dernier fait suite à l’interdiction, le 25 septembre précédent, des paris et des jeux en ligne, source d’endettement massif de millions de ménages modestes, et au durcissement des réglementations contre le surendettement bancaire. La moitié des Brésiliens sont directement concernés par ces mesures.\n\nC’est dans ce contexte général que l’action numérique, notamment à travers le canal WhatsApp « L’armée de Lula » et une myriade d’autres groupes, a joué un rôle. Elle a permis d’amplifier la mobilisation dans tout le pays, notamment en relayant les réformes arrachées dans l’entre-deux-tour. Elle a également servi à coordonner des transports vers les bureaux de vote le jour du scrutin.\n\nUn autre facteur a contribué à la victoire de Lula : l’échec de M. Flávio Bolsonaro à fédérer son propre camp. Parmi les 10 millions de voix supplémentaires obtenues par le président sortant le 25 octobre figurent celles de 3 millions d’abstentionnistes du premier tour, mais également celles d’une partie significative des quelque 9,3 millions d’électeurs qui avaient voté le 4 octobre pour des candidats mineurs, majoritairement issus du centre et de la droite, et qui ont pour la plupart appelé à soutenir M. Bolsonaro.\n\nLoin de tempérer ses propos pour rassurer l’électorat, M. Bolsonaro a durci son discours sur la sécurité, le droit du travail, la privatisation des services publics, notamment du Système unique de santé (SUS), qui soigne les trois quarts des Brésiliens. Il a également multiplié les attaques contre les institutions, annonçant son intention de modifier la Constitution afin de réduire les prérogatives du Tribunal suprême fédéral (STF). Le spectre du retour d’un bolsonarisme plus radical, menaçant les droits et les équilibres institutionnels, et plus aligné encore sur les positions de l’administration Trump, semble avoir détourné de M. Bolsonaro une partie de l’électorat libéral et modéré, au profit de Lula. Le temps d’une séquence électorale, ce vote en sa faveur a fédéré différents secteurs de la société brésilienne, mobilisés pour défendre la démocratie, la souveraineté du pays et les droits sociaux.\n\nDeux défis de taille attendent désormais le camp progressiste : assurer la succession du président Lula, âgé de 81 ans, dont c’est le dernier mandat, et ne pas décevoir ses bases sociales, alors même que le gouvernement, le PT et ses alliés de gauche devront composer avec le Congrès le plus à droite depuis le retour de la démocratie. Ce camp devra maintenir la pression sur la coalition gouvernementale en s’appuyant sur les luttes sociales et sur les figures qui en sont issues, notamment celles qui ont joué un rôle déterminant dans la mobilisation victorieuse contre la semaine de six jours.\n\nLes vues, la vie et les voix — Le Monde diplomatique, décembre 2026\n\nQuel rôle les réseaux sociaux ont-ils joué dans l’élection de M. Barack Obama en 2008, les « printemps arabes » en 2011, le mouvement des « gilets jaunes » en 2018 ? Le militantisme en ligne peut-il se substituer aux moyens d’action traditionnels ? Entre 2005 et 2023, les chercheurs ont consacré à ces questions pas moins de 6 700 études. Mais de récentes élections aux États-Unis, au Brésil et en Serbie se dégage une leçon éclairante, quoique peu scientifique dans sa formulation : c’est dans la vie que ça se passe.\n\nLe scrutin américain de novembre 2026 a marqué la déroute des puissances numériques. Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force sur les réseaux sociaux. Ils pouvaient compter sur le soutien de M. Elon Musk, le patron de X, fort de ses 240 millions d’abonnés, sur celui des nouveaux propriétaires américains de TikTok et sur des algorithmes favorisant les contenus conservateurs. Quand les messages martelés en ligne se heurtent aux réalités matérielles, du prix de l’alimentation à celui de l’essence, leur portée reste limitée. Les millions de vues ne font pas les millions de voix.\n\nLa campagne victorieuse de M. Luiz Inácio Lula da Silva a livré un deuxième enseignement : la force des réseaux tient à leur capacité à susciter une mobilisation sur le terrain. Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique de près de onze millions de membres, réunis sur un canal WhatsApp pour contrer la propagande adverse. Mais les « soldats de Lula » étaient surtout invités à agir dans leur entourage immédiat, en convainquant un proche de voter pour lui, ou en organisant des rassemblements populaires et des covoiturages vers les bureaux de vote, avec l’aide notamment des organisations étudiantes, des associations de quartiers et des syndicats, qui disposaient du matériel et du savoir-faire nécessaires. Pour fonctionner, « une mobilisation numérique doit dépasser le cadre de l’écran et se traduire par des liens interpersonnels et des actions collectives », analyse la politiste Ana Paula Pellegrino. En trois semaines, le président brésilien a renversé la tendance et gagné dix millions de voix.\n\nEn Serbie, enfin, le mouvement étudiant a montré qu’une mobilisation réussie exige proximité et persévérance. Après la tragédie de Novi Sad, en 2024, Instagram a certes servi à relayer les appels à manifester des étudiants. Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base. Souvent urbains, les jeunes militants se sont déplacés dans les petites villes et les campagnes pour discuter avec des électeurs moins acquis à leur cause. « Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts. Ils sont revenus, ils ont dormi chez l’habitant, ils ont mangé ce qu’on leur donnait, et ils ont écouté au moins autant qu’ils ont parlé », explique le sociologue Ivica Mladenović ( Contretemps, 4 novembre 2026). La participation a bondi de 10 points par rapport aux précédentes élections législatives, et la Liste étudiante a réalisé une percée spectaculaire en zones rurales.\n\nLes outils numériques peuvent accroître la visibilité d’une cause ou amplifier une mobilisation. Mais la force d’un mouvement se construit dans les rencontres, les discussions, les débats, les repas partagés, les liens de confiance patiemment tissés. Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot.", "help": {"0": {"fr": "Titre du premier article : pourquoi Lula a gagné.", "vi": "Tiêu đề bài thứ nhất: vì sao Lula thắng."}, "1": {"fr": "Deux mots du football pour dire « remontée » : Lula a rattrapé son retard.", "vi": "Hai từ bóng đá nghĩa là «lội ngược dòng»: Lula gỡ lại thế bất lợi."}, "2": {"fr": "La presse internationale a utilisé ces mots pour parler de la victoire de Lula au second tour, le 25 octobre.", "vi": "Báo chí quốc tế dùng hai từ này để nói về chiến thắng vòng hai ngày 25/10."}, "3": {"fr": "Lula, le président en exercice, était donné perdant par la plupart des sondages, qui prévoyaient sa défaite face à Flávio Bolsonaro. Pourtant, à la fin de trois semaines de campagne, il a obtenu plus de dix millions de voix de plus qu'au premier tour, le 4 octobre.", "vi": "Lula đang giữ chức tổng thống. Đa số thăm dò dự đoán ông thua Flávio Bolsonaro. Nhưng sau ba tuần vận động, ông nhận thêm hơn 10 triệu phiếu so với vòng một ngày 4/10.", "terms": [{"term": "au terme de", "vi": "“à la fin de”, sau khi kết thúc. Ở đây: au terme de trois semaines = sau khi kết thúc ba tuần vận động."}, {"term": "donné perdant", "vi": "được đánh giá/dự đoán là sẽ thua (các cuộc thăm dò nói ông sẽ thua)."}, {"term": "le président sortant", "vi": "tổng thống đang tại nhiệm, đang giữ chức và đang tranh cử lại."}, {"term": "face à", "vi": "đối đầu với, so với (ở đây: đối thủ là Flávio Bolsonaro)."}, {"term": "voix supplémentaires", "vi": "phiếu bầu thêm, nhiều hơn so với trước."}, {"term": "par rapport au premier tour", "vi": "so với vòng một (vòng đầu của cuộc bầu cử)."}]}, "4": {"fr": "Lula gagne avec 51,79 %, mais l'extrême droite progresse fortement.", "vi": "Lula thắng với 51,79% phiếu, nhưng cực hữu tăng mạnh."}, "5": {"fr": "Le même jour, les Brésiliens élisent aussi les députés, une partie des sénateurs et les gouverneurs.", "vi": "Cùng ngày, người Brazil bầu hạ nghị sĩ, một phần thượng nghị sĩ và thống đốc bang."}, "6": {"fr": "Le parti de Bolsonaro est maintenant le plus grand groupe au Congrès.", "vi": "Đảng của Bolsonaro nay là nhóm lớn nhất trong Quốc hội."}, "7": {"fr": "Le PL dirige six États sur vingt-sept, souvent avec la droite.", "vi": "PL cai quản 6 trên 27 bang, thường cùng cánh hữu."}, "8": {"fr": "Alors, comment expliquer cette victoire étonnante de Lula ?", "vi": "Vậy làm sao giải thích chiến thắng bất ngờ của Lula?"}, "9": {"fr": "Selon beaucoup d'analystes, la clé a été une décision après le premier tour : miser sur les réseaux sociaux.", "vi": "Theo nhiều nhà phân tích, bước ngoặt là quyết định sau vòng một: dồn sức vào mạng xã hội."}, "10": {"fr": "L'équipe de campagne aurait décidé de changer d'approche et de combattre surtout sur internet.", "vi": "Ban vận động được cho là đã đổi cách làm, chủ yếu đánh trên mạng."}, "11": {"fr": "Le cœur de cette stratégie : une chaîne WhatsApp, passée de 50 000 à 11 millions de membres en trois semaines.", "vi": "Trung tâm chiến lược là nhóm WhatsApp, tăng từ 50.000 lên 11 triệu thành viên trong ba tuần."}, "12": {"fr": "L'idée vient du jeune député André Janones.", "vi": "Ý tưởng này do nghị sĩ trẻ André Janones khởi xướng."}, "13": {"fr": "Mais la victoire a aussi des causes plus profondes, liées au travail et aux nouveaux mouvements sociaux.", "vi": "Nhưng chiến thắng còn có gốc rễ sâu hơn: thị trường lao động và phong trào xã hội mới."}, "14": {"fr": "Elle vient aussi du choc créé par la montée de l'extrême droite, la plus forte depuis 1985.", "vi": "Nó còn đến từ cú sốc do cực hữu lên mạnh nhất kể từ 1985."}, "15": {"fr": "Le 14 octobre, onze jours avant le second tour, le Sénat vote une baisse historique du temps de travail.", "vi": "Ngày 14/10, mười một ngày trước vòng hai, Thượng viện thông qua giảm giờ làm lịch sử."}, "16": {"fr": "C'est la première fois depuis 1988, année de la Constitution, qu'une réforme de ce type passe.", "vi": "Đây là lần đầu tiên từ năm 1988 (năm Hiến pháp) có cải cách kiểu này."}, "17": {"fr": "La réforme remplace la semaine de 44 heures sur six jours par 40 heures sur cinq jours.", "vi": "Cải cách thay tuần 44 giờ/6 ngày bằng 40 giờ/5 ngày."}, "18": {"fr": "Elle ne concerne qu'un tiers des travailleurs, car beaucoup travaillent sans contrat.", "vi": "Nó chỉ áp dụng cho một phần ba lao động, vì nhiều người làm việc không có hợp đồng."}, "19": {"fr": "Cette victoire vient du mouvement VAT, né en dehors des partis et des syndicats.", "vi": "Chiến thắng đến từ phong trào VAT, ra đời ngoài đảng phái và công đoàn."}, "20": {"fr": "Créé en 2023, le VAT a été soutenu par des militants du logement et des féministes, puis par la gauche et les syndicats.", "vi": "VAT thành lập năm 2023, được nhóm nhà ở và nữ quyền ủng hộ, sau đó có cánh tả và công đoàn."}, "21": {"fr": "En 2023, un jeune employé de pharmacie publie sur TikTok une vidéo qui devient virale.", "vi": "Năm 2023, một nhân viên hiệu thuốc trẻ đăng video TikTok lan truyền mạnh."}, "22": {"fr": "Dans cette vidéo, il appelle à la révolte contre le système « 6× », qu'il compare à un régime esclavagiste.", "vi": "Trong video, ông kêu gọi nổi dậy chống chế độ «6×», gọi là «chế độ nô lệ»."}, "23": {"fr": "Pour lui, ce système épuise les gens et leur prend leur temps libre et leur vie de famille.", "vi": "Theo ông, hệ thống này làm kiệt sức người ta và cướp thời gian nghỉ, đời sống gia đình."}, "24": {"fr": "Son message touche juste, et l'idée se répand vite.", "vi": "Thông điệp trúng đích và lan nhanh."}, "25": {"fr": "Même si tout le monde n'est pas concerné directement, chacun connaît quelqu'un qui l'est.", "vi": "Dù không phải ai cũng trực tiếp chịu, ai cũng biết một người bị ảnh hưởng."}, "26": {"fr": "Son parcours ressemble à celui de millions de Brésiliens pauvres, qui cumulent des petits boulots mal payés.", "vi": "Hoàn cảnh của ông giống hàng triệu người nghèo làm nhiều việc nhỏ, lương thấp."}, "27": {"fr": "Grâce à ce succès, il lance une pétition en ligne pour abolir le système ; elle recueille plusieurs millions de signatures.", "vi": "Nhờ thành công này, ông mở kiến nghị trực tuyến xóa bỏ hệ thống, thu vài triệu chữ ký."}, "28": {"fr": "Des groupes WhatsApp et Telegram se multiplient pour diffuser la pétition.", "vi": "Các nhóm WhatsApp và Telegram nhân lên để lan truyền kiến nghị."}, "29": {"fr": "Dans tout le pays, on distribue des tracts, on organise des réunions publiques et on diffuse la pétition.", "vi": "Khắp nước tổ chức phát tờ rơi, họp công khai và lan truyền kiến nghị."}, "30": {"fr": "Le mouvement continue jusqu'à ce que le Sénat approuve la réforme.", "vi": "Phong trào tiếp tục cho đến khi Thượng viện thông qua cải cách."}, "31": {"fr": "Pendant trois ans, des millions de personnes rejoignent la cause, chacune pour ses propres raisons.", "vi": "Suốt ba năm, hàng triệu người tham gia, mỗi người vì lý do riêng."}, "32": {"fr": "Ce mouvement se distingue par sa nature, ses formes et sa durée.", "vi": "Phong trào này khác biệt về bản chất, hình thức và thời gian kéo dài."}, "33": {"fr": "Il est mené par des travailleurs précaires, mais il réclame un droit pour tout le monde.", "vi": "Do lao động bấp bênh dẫn dắt, nhưng phong trào đòi quyền cho mọi người."}, "34": {"fr": "Que ce mouvement soit né hors des partis et des syndicats n'est pas un hasard.", "vi": "Việc phong trào này ra đời ngoài đảng và công đoàn không phải ngẫu nhiên."}, "35": {"fr": "Les syndicats représentent surtout les salariés stables et ont du mal à défendre les plus précaires.", "vi": "Công đoàn chủ yếu đại diện người lao động ổn định, khó bảo vệ người bấp bênh."}, "36": {"fr": "Le parti de Lula s'est éloigné de son programme social d'origine, même s'il a lutté contre la pauvreté.", "vi": "Đảng PT đã xa rời chương trình xã hội ban đầu, dù từng chống nghèo đói."}, "37": {"fr": "La droite, revenue au pouvoir en 2016, puis l'extrême droite à partir de 2019, ont rendu le travail plus précaire.", "vi": "Phe hữu lên nắm quyền năm 2016, rồi cực hữu từ 2019, khiến việc làm bấp bênh hơn."}, "38": {"fr": "En 2023, quand le PT revient, le Congrès est dominé par la droite, qui a la majorité dans les deux chambres.", "vi": "Năm 2023 khi PT trở lại, Quốc hội do cánh hữu chi phối, họ có đa số ở cả hai viện."}, "39": {"fr": "Dans ce contexte, la principale élue qui défend le mouvement est la députée Erika Hilton.", "vi": "Trong bối cảnh đó, nghị sĩ chủ chốt bảo vệ phong trào là Erika Hilton."}, "40": {"fr": "Jeune députée noire et transgenre, elle propose dès 2024 de passer à la semaine de quatre jours.", "vi": "Nữ nghị sĩ trẻ, da đen, chuyển giới, từ 2024 đã đề xuất chuyển sang tuần làm bốn ngày."}, "41": {"fr": "Le PT et les syndicats ne soutiennent le projet qu'un an plus tard, sous la pression de la gauche et de la rue.", "vi": "PT và công đoàn chỉ ủng hộ sau một năm, dưới áp lực của cánh tả và đường phố."}, "42": {"fr": "Tardivement, le gouvernement défend la réforme en parlant du temps libre pour la famille et la religion.", "vi": "Chính phủ ủng hộ muộn và nhấn mạnh thời gian dành cho gia đình và tôn giáo."}, "43": {"fr": "Le but est d'obtenir les voix des élus évangéliques.", "vi": "Mục tiêu là giành phiếu của các nghị sĩ Tin lành."}, "44": {"fr": "Les évangéliques forment environ un tiers de la population, surtout dans les milieux pauvres et racisés.", "vi": "Tín đồ Tin lành chiếm khoảng một phần ba dân số, chủ yếu ở tầng lớp nghèo và người da màu."}, "45": {"fr": "Leur influence grandit au Parlement : leur front réunit 42 % des députés.", "vi": "Ảnh hưởng của họ tăng ở Quốc hội: mặt trận của họ có 42% nghị sĩ."}, "46": {"fr": "Sous la pression de la rue et de l'élection, Bolsonaro et ses alliés finissent par voter une réforme qu'ils combattaient.", "vi": "Dưới áp lực đường phố và bầu cử, Bolsonaro và đồng minh cuối cùng bỏ phiếu cho cải cách mà họ từng chống."}, "47": {"fr": "Cette victoire de justesse est sans précédent récent au Brésil.", "vi": "Chiến thắng sát nút này chưa từng có trong lịch sử gần đây của Brazil."}, "48": {"fr": "Cela renforce la campagne de Lula, centrée sur les classes populaires, l'État, les services publics et la démocratie.", "vi": "Điều này củng cố chiến dịch Lula, tập trung vào tầng lớp bình dân, nhà nước, dịch vụ công và dân chủ."}, "49": {"fr": "Pour inverser la tendance, de nombreuses actions spontanées ont eu lieu : manifestations, porte-à-porte, tracts.", "vi": "Để đảo chiều, nhiều hoạt động tự phát diễn ra: biểu tình, gõ cửa, phát tờ rơi."}, "50": {"fr": "L'équipe de Lula appelle à plusieurs grands rassemblements dans le pays.", "vi": "Đội vận động của Lula kêu gọi nhiều cuộc tập hợp lớn trên cả nước."}, "51": {"fr": "Selon les organisateurs, la marche pour la démocratie à São Paulo a réuni un million de personnes.", "vi": "Theo ban tổ chức, cuộc tuần hành vì dân chủ ở São Paulo thu hút một triệu người."}, "52": {"fr": "Le 15 octobre, le gouvernement fait voter une aide et un plan d'effacement de dettes pour quatre millions de petits entrepreneurs.", "vi": "Ngày 15/10, chính phủ thông qua gói hỗ trợ và xóa nợ cho bốn triệu tiểu thương."}, "53": {"fr": "Cette mesure fait suite à l'interdiction des jeux d'argent en ligne, qui endettait beaucoup de familles pauvres.", "vi": "Biện pháp này nối tiếp lệnh cấm cờ bạc trực tuyến, thứ làm nhiều gia đình nghèo mắc nợ."}, "54": {"fr": "La moitié des Brésiliens est concernée par ces mesures.", "vi": "Một nửa người Brazil chịu tác động của các biện pháp này."}, "55": {"fr": "Dans ce contexte, l'action sur internet, surtout le groupe WhatsApp, a joué un rôle.", "vi": "Trong bối cảnh này, hoạt động trên mạng, nhất là nhóm WhatsApp, đã đóng một vai trò."}, "56": {"fr": "Elle a permis d'amplifier la mobilisation partout, notamment en diffusant les réformes obtenues entre les deux tours.", "vi": "Nó giúp khuếch đại phong trào khắp nơi, nhất là lan truyền các cải cách giành được giữa hai vòng."}, "57": {"fr": "Elle a aussi servi à organiser des transports vers les bureaux de vote le jour du scrutin.", "vi": "Nó còn dùng để điều phối xe đưa người đến điểm bỏ phiếu ngày bầu cử."}, "58": {"fr": "Autre facteur : Flávio Bolsonaro n'a pas réussi à rassembler son propre camp.", "vi": "Yếu tố khác: Flávio Bolsonaro không tập hợp được chính phe của mình."}, "59": {"fr": "Parmi les nouveaux votes de Lula, il y a d'anciens abstentionnistes et des électeurs de petits candidats de centre droit, dont la plupart avaient appelé à voter Bolsonaro.", "vi": "Trong số phiếu mới của Lula có người từng không đi bầu và cử tri của các ứng viên nhỏ trung-hữu; phần lớn ứng viên đó từng kêu gọi bỏ phiếu cho Bolsonaro."}, "60": {"fr": "Au lieu d'adoucir son discours pour rassurer les électeurs, Bolsonaro a durci ses positions sur la sécurité, le travail et les services publics.", "vi": "Thay vì dịu giọng để trấn an cử tri, Bolsonaro cứng rắn hơn về an ninh, lao động và dịch vụ công."}, "61": {"fr": "Il attaque aussi les institutions et annonce vouloir réduire les pouvoirs de la Cour suprême.", "vi": "Ông còn công kích các thể chế và tuyên bố muốn giảm quyền của Tòa án Tối cao."}, "62": {"fr": "La menace d'un bolsonarisme encore plus radical a fait perdre à Bolsonaro une partie des électeurs modérés, qui ont voté Lula.", "vi": "Nguy cơ chủ nghĩa Bolsonaro còn cực đoan hơn khiến một phần cử tri ôn hòa bỏ Bolsonaro, chuyển sang Lula."}, "63": {"fr": "Pendant cette élection, le vote pour Lula a réuni des groupes qui défendaient la démocratie et les droits sociaux.", "vi": "Trong đợt bầu cử này, lá phiếu cho Lula đã tập hợp các nhóm bảo vệ dân chủ và quyền xã hội."}, "64": {"fr": "La gauche fait face à deux grands défis : trouver un successeur à Lula, 81 ans, pour son dernier mandat ; et ne pas décevoir ses électeurs, alors que le Congrès est très à droite.", "vi": "Phe tiến bộ đối mặt hai thách thức lớn: tìm người kế nhiệm Lula (81 tuổi, nhiệm kỳ cuối) và không phụ lòng cử tri, khi Quốc hội nghiêng về phía hữu."}, "65": {"fr": "La gauche doit continuer à faire pression sur le gouvernement, en s'appuyant sur les luttes sociales et sur leurs figures.", "vi": "Phe cánh tả phải tiếp tục gây sức ép lên chính phủ, dựa vào đấu tranh xã hội và các nhân vật xuất thân từ đó."}, "66": {"fr": "Titre du deuxième article : « Les vues, la vie et les voix ».", "vi": "Tiêu đề bài thứ hai: «Lượt xem, cuộc sống và tiếng nói»."}, "67": {"fr": "Quel rôle les réseaux sociaux ont-ils joué dans les élections et les révoltes récentes ?", "vi": "Mạng xã hội đóng vai trò gì trong các cuộc bầu cử và phong trào gần đây?"}, "68": {"fr": "Le militantisme sur internet peut-il remplacer les moyens d'action classiques ?", "vi": "Hoạt động trên mạng có thể thay thế cách hoạt động truyền thống không?"}, "69": {"fr": "Entre 2005 et 2023, les chercheurs ont publié plus de 6 700 études sur ces questions.", "vi": "Từ 2005 đến 2023, các nhà nghiên cứu đã công bố hơn 6.700 nghiên cứu về vấn đề này."}, "70": {"fr": "Les élections récentes aux États-Unis, au Brésil et en Serbie donnent une leçon claire : tout se joue dans la vie réelle.", "vi": "Các cuộc bầu cử gần đây ở Mỹ, Brazil và Serbia cho một bài học rõ: quyết định nằm ở đời sống thực."}, "71": {"fr": "L'élection américaine de novembre 2026 a montré l'échec des grandes plateformes numériques.", "vi": "Bầu cử Mỹ tháng 11/2026 cho thấy các nền tảng số lớn đã thất bại."}, "72": {"fr": "Battus à la Chambre et au Sénat, les républicains semblaient pourtant forts sur les réseaux sociaux.", "vi": "Thua ở Hạ viện và Thượng viện, đảng Cộng hòa vẫn có vẻ mạnh trên mạng xã hội."}, "73": {"fr": "Ils pouvaient compter sur Elon Musk, le propriétaire de X, sur les nouveaux propriétaires de TikTok et sur des algorithmes favorables à la droite.", "vi": "Họ có thể dựa vào Elon Musk (chủ X), chủ mới của TikTok và thuật toán ưu tiên nội dung bảo thủ."}, "74": {"fr": "Quand les messages répétés en ligne rencontrent la réalité, comme le prix de la nourriture ou de l'essence, leur effet reste limité.", "vi": "Khi thông điệp lặp đi lặp lại trên mạng đụng phải thực tế như giá thực phẩm, xăng, tác động của chúng bị giới hạn."}, "75": {"fr": "Beaucoup de vues ne donnent pas forcément beaucoup de votes.", "vi": "Nhiều lượt xem không nhất thiết thành nhiều lá phiếu."}, "76": {"fr": "La campagne de Lula montre une autre leçon : les réseaux servent surtout à mobiliser sur le terrain.", "vi": "Chiến dịch Lula cho bài học khác: mạng xã hội chủ yếu hữu ích để huy động trên thực địa."}, "77": {"fr": "Pour rattraper son retard entre les deux tours, Lula s'appuie sur une armée numérique de presque onze millions de membres.", "vi": "Để bù chênh lệch giữa hai vòng, Lula dựa vào đội quân số gần 11 triệu thành viên."}, "78": {"fr": "Mais ces militants devaient surtout parler à leurs proches, convaincre un ami de voter Lula et organiser des trajets vers les bureaux de vote.", "vi": "Nhưng các «chiến sĩ» này chủ yếu thuyết phục người thân bỏ phiếu cho Lula và tổ chức xe đưa đến điểm bầu cử."}, "79": {"fr": "Selon la politologue Ana Paula Pellegrino, une mobilisation sur internet doit dépasser l'écran et créer des liens réels et des actions collectives.", "vi": "Theo nhà chính trị học Ana Paula Pellegrino, huy động trên mạng phải vượt khỏi màn hình, tạo quan hệ thật và hành động tập thể."}, "80": {"fr": "En trois semaines, le président a inversé la tendance et gagné dix millions de voix.", "vi": "Trong ba tuần, tổng thống đảo ngược xu thế và có thêm mười triệu phiếu."}, "81": {"fr": "En Serbie, le mouvement étudiant a montré qu'une mobilisation réussie demande de la proximité et de la persévérance.", "vi": "Ở Serbia, phong trào sinh viên cho thấy huy động thành công cần gần gũi và kiên trì."}, "82": {"fr": "Après la tragédie de Novi Sad en 2024, Instagram a bien servi à appeler à manifester, mais pas seulement.", "vi": "Sau thảm kịch Novi Sad 2024, Instagram có giúp kêu gọi biểu tình, nhưng không chỉ có vậy."}, "83": {"fr": "Mais c'est dans les salles paroissiales, les immeubles et les parcs que les étudiants ont tenu des milliers de réunions et élargi leur soutien.", "vi": "Nhưng chính trong phòng giáo xứ, sân chung cư và công viên, sinh viên tổ chức hàng nghìn buổi họp và mở rộng ủng hộ."}, "84": {"fr": "Ces jeunes, souvent citadins, sont allés dans les petites villes et les campagnes parler à des électeurs peu acquis à leur cause.", "vi": "Những người trẻ thành thị này đã đến thị trấn nhỏ và vùng quê để nói chuyện với cử tri chưa đồng tình."}, "85": {"fr": "Ils ne sont pas venus une seule fois, entre deux meetings, pour distribuer des tracts.", "vi": "Họ không chỉ đến một lần giữa hai buổi mít-tinh để phát tờ rơi."}, "86": {"fr": "Ils sont revenus, ont dormi chez l'habitant, mangé ce qu'on leur donnait et écouté plus qu'ils n'ont parlé, selon le sociologue Ivica Mladenović.", "vi": "Họ quay lại, ngủ nhà người dân, ăn những gì được cho và lắng nghe nhiều hơn nói, theo nhà xã hội học Ivica Mladenović."}, "87": {"fr": "La participation a augmenté de 10 points, et la liste étudiante a fortement progressé dans les campagnes.", "vi": "Tỷ lệ tham gia tăng 10 điểm, và danh sách sinh viên tiến mạnh ở nông thôn."}, "88": {"fr": "Les outils numériques peuvent rendre une cause plus visible et amplifier une mobilisation.", "vi": "Công cụ số có thể làm một vấn đề dễ thấy hơn và khuếch đại phong trào."}, "89": {"fr": "Mais la force d'un mouvement vient des rencontres, des discussions, des repas partagés et de la confiance construite.", "vi": "Nhưng sức mạnh của phong trào đến từ gặp gỡ, thảo luận, bữa ăn chung và niềm tin xây dựng dần."}, "90": {"fr": "Ces réseaux sociaux humains, aussi anciens que l'humanité, n'ont pas encore dit leur dernier mot.", "vi": "Những «mạng xã hội» kiểu con người này, cũ như loài người, vẫn chưa nói lời cuối."}}}</script>
+
+<script>
+(() => {
+'use strict';
+
+const DATA = JSON.parse(document.getElementById('lesson-data').textContent);
+const ARTICLE = DATA.article || '';
+const ANN = DATA.annotations || [];
+const FILE = `rewrite-${DATA.id}.txt`;
+const EXPLAIN_IN = 'Vietnamese';
+const LENS = {syntax: 'La richesse syntaxique', lexical: 'Les nuances lexicales', reasoning: "L'articulation du raisonnement"};
+const $ = id => document.getElementById(id);
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) n.append(k);
+  return n;
+}
+
+/* ---------- header ---------- */
+function renderHeader() {
+  const src = DATA.source || {};
+  document.title = DATA.title || 'Atelier d\'écriture';
+  $('title').textContent = DATA.title || '';
+  const m = $('meta');
+  m.textContent = [src.name, src.section, src.date, DATA.level].filter(Boolean).join(' · ');
+  if (src.url) m.append(' · ', el('a', {href: src.url, target: '_blank', rel: 'noopener'}, 'source'));
+}
+
+/* sentence rule: must stay identical to SPLIT in build.py */
+const SENT_RE = /(?<=[.!?…])(?<![MDJ]\.)\s+|(?<=[.!?…]»)\s+/g;
+function sentenceSpans(paras) {
+  const out = []; let off = 0;
+  for (const p of paras) {
+    let start = off;
+    SENT_RE.lastIndex = 0;
+    let m;
+    while ((m = SENT_RE.exec(p)) !== null) {
+      const end = off + m.index;
+      if (end > start) out.push([start, end]);
+      start = off + m.index + m[0].length;
+    }
+    if (off + p.length > start) out.push([start, off + p.length]);
+    off += p.length + 2;
+  }
+  return out;
+}
+
+/* ---------- article with highlights ---------- */
+function renderArticle() {
+  const box = $('article');
+  box.textContent = '';
+  box.append(el('div', {class: 'legend'},
+    el('span', {class: 's'}, 'Structure'), el('span', {class: 'v'}, 'Vocabulaire'),
+    ' · passage surligné : sa note · autre phrase : explication simple'));
+  const paras = ARTICLE.split(/\n\s*\n/).filter(p => p.trim());
+  const full = paras.join('\n\n');
+
+  const ranges = [];
+  for (const a of ANN) {
+    if (!a.quote) continue;
+    const s = full.indexOf(a.quote);
+    if (s < 0) continue;
+    const e = s + a.quote.length;
+    if (ranges.some(r => s < r.e && e > r.s)) continue; // overlap: keep first, note still listed
+    ranges.push({s, e, id: a.id, type: a.type});
+  }
+  ranges.sort((x, y) => x.s - y.s);
+
+  // one <span class="sent"> per sentence (click = popup); highlights sit inside and take priority
+  const sents = sentenceSpans(paras);
+  const paraStarts = [];
+  { let o = 0; for (const p of paras) { paraStarts.push(o); o += p.length + 2; } }
+  let pi = -1, curPara = -2, node = null;
+  sents.forEach(([s0, e0], i) => {
+    while (pi + 1 < paraStarts.length && paraStarts[pi + 1] <= s0) pi++;
+    if (pi !== curPara) { node = el('p'); box.append(node); curPara = pi; }
+    const span = el('span', {class: 'sent', 'data-sid': i});
+    let cur = s0;
+    for (const r of ranges) {
+      if (r.e <= s0 || r.s >= e0) continue;
+      const s = Math.max(r.s, s0), e = Math.min(r.e, e0);
+      if (s > cur) span.append(full.slice(cur, s));
+      span.append(el('mark', {'data-id': r.id, 'data-type': r.type}, full.slice(s, e)));
+      cur = e;
+    }
+    if (cur < e0) span.append(full.slice(cur, e0));
+    node.append(span, ' ');
+  });
+}
+
+/* ---------- notes ---------- */
+function renderNotes() {
+  const box = $('notes');
+  box.textContent = '';
+  box.append(el('div', {class: 'tag'}, `Notes · ${ANN.length} point${ANN.length > 1 ? 's' : ''}`));
+  for (const a of ANN) {
+    const card = el('div', {class: 'card', id: 'note-' + a.id, 'data-id': a.id});
+    card.append(el('div', {class: 'tag'}, a.type === 'structure' ? 'Structure' : 'Vocabulaire'));
+    card.append(el('h3', {}, a.label || ''));
+    if (a.quote) card.append(el('blockquote', {}, a.quote));
+    if (a.explanation) card.append(el('p', {}, a.explanation));
+    for (const k of Object.keys(LENS)) {
+      if (a[k]) card.append(el('p', {class: 'lens'}, a[k])); // text already starts with its lens label
+    }
+    if (a.example) card.append(el('p', {class: 'lens'}, el('b', {}, 'Exemple — '), a.example));
+    box.append(card);
+  }
+}
+
+function select(id) {
+  document.querySelectorAll('mark.on, .card.on').forEach(n => n.classList.remove('on'));
+  const mk = document.querySelector(`mark[data-id="${CSS.escape(String(id))}"]`);
+  const cd = document.getElementById('note-' + id);
+  if (mk) mk.classList.add('on');
+  if (cd) cd.classList.add('on');
+}
+
+/* ---------- sentence popup (plain-language help) ---------- */
+const pop = el('div', {id: 'pop', role: 'dialog', 'aria-live': 'polite', hidden: ''});
+document.body.append(pop);
+function hidePop() { pop.hidden = true; }
+function showPop(span, ev) {
+  const h = (DATA.help || {})[span.dataset.sid];
+  pop.textContent = '';
+  pop.append(el('button', {class: 'x', type: 'button', 'aria-label': 'Fermer'}, '×'));
+  pop.append(el('div', {class: 'tag'}, 'Phrase'), el('blockquote', {}, span.textContent));
+  if (h) {
+    pop.append(el('p', {class: 'fr'}, el('b', {}, 'En plus simple : '), h.fr));
+    pop.append(el('p', {class: 'vi'}, el('b', {}, 'Giải thích : '), h.vi));
+    if (h.terms && h.terms.length) {
+      const ul = el('ul', {class: 'terms'});
+      for (const t of h.terms) ul.append(el('li', {}, el('b', {}, t.term + ' = '), t.vi));
+      pop.append(el('p', {class: 'tag'}, 'Từ khóa'), ul);
+    }
+  } else {
+    pop.append(el('p', {class: 'vi'}, 'Chưa có giải thích cho câu này.'));
+  }
+  pop.hidden = false;
+  const W = pop.offsetWidth, H = pop.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 18;
+  if (x + W > innerWidth - 8) x = Math.max(8, ev.clientX - W - 14);
+  if (y + H > innerHeight - 8) y = Math.max(8, ev.clientY - H - 14);
+  pop.style.left = x + 'px';
+  pop.style.top = y + 'px';
+}
+pop.addEventListener('click', e => { if (e.target.closest('.x')) hidePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
+document.addEventListener('click', e => {
+  if (!pop.hidden && !e.target.closest('#pop') && !e.target.closest('#article')) hidePop();
+});
+
+$('article').addEventListener('click', e => {
+  const m = e.target.closest('mark');
+  if (m) { // structure highlight has priority: open its note, no sentence popup
+    hidePop();
+    select(m.dataset.id);
+    document.getElementById('note-' + m.dataset.id)?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    return;
+  }
+  const s = e.target.closest('.sent');
+  if (!s || getSelection().toString().trim()) { hidePop(); return; } // a text-selection drag is not a click
+  showPop(s, e);
+});
+$('notes').addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (!c) return;
+  select(c.dataset.id);
+  document.querySelector(`mark[data-id="${CSS.escape(String(c.dataset.id))}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'});
+});
+
+/* ---------- storage: folder next to the HTML ---------- */
+const FS = 'showDirectoryPicker' in window;
+const ta = $('rewrite'), st = $('status'), linkBtn = $('link-btn');
+const DBKEY = 'dir:' + DATA.id;
+const LSKEY = 'draft:' + DATA.id;
+let dir = null, fh = null, ready = false, pending = null, flushing = false;
+
+const say = msg => { st.textContent = msg; };
+
+function lsGet() { try { return localStorage.getItem(LSKEY); } catch { return null; } }
+function lsSet(v) { try { localStorage.setItem(LSKEY, v); } catch {} }
+
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('french-writing', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function kvGet(k) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const q = db.transaction('kv').objectStore('kv').get(k);
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  });
+}
+async function kvSet(k, v) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const t = db.transaction('kv', 'readwrite');
+    t.objectStore('kv').put(v, k);
+    t.oncomplete = () => res();
+    t.onerror = () => rej(t.error);
+  });
+}
+
+function setLinkUI(state) {
+  linkBtn.disabled = !FS;
+  linkBtn.dataset.state = state;
+  linkBtn.textContent = state === 'linked' ? 'Dossier lié ✓ (changer…)'
+    : state === 'reconnect' ? 'Reconnecter le dossier'
+    : 'Choisir le dossier…';
+}
+
+async function loadFromFolder() {
+  try {
+    fh = await dir.getFileHandle(FILE);
+    ta.value = await (await fh.getFile()).text();
+  } catch {
+    fh = null; // file not created yet
+  }
+}
+
+async function attachFolder(d) {
+  dir = d;
+  ready = true;
+  await loadFromFolder();
+  if (!fh && ta.value) queueSave(ta.value); // create file from local draft
+  setLinkUI('linked');
+  say(`Dossier : « ${dir.name} » — fichier ${FILE}`);
+}
+
+async function restore() {
+  if (!FS) {
+    setLinkUI('none');
+    say('Navigateur sans accès au dossier (utilisez Chrome ou Edge). Brouillon gardé dans ce navigateur.');
+    return;
+  }
+  try {
+    const h = await kvGet(DBKEY);
+    if (!h) return setLinkUI('choose');
+    if ((await h.queryPermission({mode: 'readwrite'})) === 'granted') return attachFolder(h);
+    dir = h;
+    setLinkUI('reconnect');
+    say('Cliquez « Reconnecter le dossier » pour reprendre l\'enregistrement.');
+  } catch {
+    setLinkUI('choose');
+  }
+}
+
+linkBtn.addEventListener('click', async () => {
+  try {
+    if (linkBtn.dataset.state === 'reconnect') {
+      if ((await dir.requestPermission({mode: 'readwrite'})) !== 'granted') return say('Permission refusée.');
+      return attachFolder(dir);
+    }
+    const d = await showDirectoryPicker({mode: 'readwrite', id: 'french-writing'});
+    await kvSet(DBKEY, d);
+    await attachFolder(d);
+  } catch (e) {
+    if (e.name !== 'AbortError') say('Erreur : ' + e.message);
+  }
+});
+
+/* Every change is written immediately; writes are serialized so the last text always wins. */
+function queueSave(text) {
+  pending = text;
+  if (!flushing) { flushing = true; flush(); }
+}
+async function flush() {
+  while (pending !== null) {
+    const text = pending;
+    pending = null;
+    try {
+      fh = fh || await dir.getFileHandle(FILE, {create: true});
+      const w = await fh.createWritable();
+      await w.write(text);
+      await w.close();
+      say(`Enregistré ${new Date().toLocaleTimeString('fr-FR')} → ${FILE}`);
+    } catch (e) {
+      say('Erreur d\'écriture : ' + e.message);
+    }
+  }
+  flushing = false;
+}
+
+ta.addEventListener('input', () => {
+  lsSet(ta.value);
+  if (!ready) {
+    say(FS ? 'Brouillon local. Cliquez « Choisir le dossier » pour l\'enregistrer en fichier.'
+           : 'Brouillon local (navigateur sans accès au dossier).');
+    return;
+  }
+  queueSave(ta.value);
+});
+
+$('dl-btn').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([ta.value], {type: 'text/plain;charset=utf-8'}));
+  const a = el('a', {href: url, download: FILE});
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+/* ---------- correction prompt ---------- */
+function buildPrompt() {
+  const mine = ta.value.trim() || '(empty)';
+  const points = ANN.map(a => `- [${a.type === 'structure' ? 'structure' : 'vocabulaire'}] « ${a.quote} » — ${a.label || ''}`).join('\n');
+  return [
+    'You are a demanding French writing coach for a learner aiming at C1–C2.',
+    '',
+    'Below: (1) an original French press article excerpt, (2) the points I want to practise, (3) my own rewrite of the excerpt.',
+    '',
+    'Please:',
+    '1. Correct every error in my rewrite (grammar, agreement, tense and mood, prepositions, spelling, punctuation, register). For each: original → corrected, plus a short explanation in ' + EXPLAIN_IN + '.',
+    '2. For each point to practise, say whether I used it correctly and naturally, and what I did well.',
+    '3. Propose ONE improved version of my rewrite in polished, journalistic French. Keep the meaning of the original; do not add facts.',
+    '4. Briefly comment on three things: syntactic richness, lexical nuance, and the articulation of the argument.',
+    '',
+    'Explanations in ' + EXPLAIN_IN + '; examples in French.',
+    '',
+    '## Original article',
+    '<<<',
+    ARTICLE,
+    '>>>',
+    '',
+    '## Points to practise',
+    points || '(none)',
+    '',
+    '## My rewrite',
+    '<<<',
+    mine,
+    '>>>',
+  ].join('\n');
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const t = el('textarea');
+    t.value = text;
+    document.body.append(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+}
+
+$('prompt-btn').addEventListener('click', async () => {
+  await copyText(buildPrompt());
+  say('Prompt copié — collez-le dans n\'importe quel chatbot.');
+});
+
+/* ---------- init ---------- */
+renderHeader();
+renderArticle();
+renderNotes();
+ta.value = lsGet() || '';
+setLinkUI('choose');
+restore();
+})();
+</script>
+</body>
+</html>

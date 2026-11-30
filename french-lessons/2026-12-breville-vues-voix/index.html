@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier d'écriture</title>
+<style>
+:root{--bg:#f7f4ec;--fg:#23211d;--muted:#6e675a;--line:#ddd6c4;--card:#ffffff;--accent:#8a3b12;--hl:#f7e7b4;--hl-on:#f0c75e}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#191815;--fg:#e9e5dc;--muted:#a09a88;--line:#3b3831;--card:#22201c;--accent:#e8a072;--hl:#4b3d19;--hl-on:#7d6420}
+}
+:root[data-theme="dark"]{--bg:#191815;--fg:#e9e5dc;--muted:#a09a88;--line:#3b3831;--card:#22201c;--accent:#e8a072;--hl:#4b3d19;--hl-on:#7d6420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+header{max-width:1280px;margin:0 auto;padding:24px 16px 4px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.meta{color:var(--muted);font-size:.9rem}
+.meta a{color:var(--accent)}
+.howto{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;font:.92rem/1.55 system-ui,sans-serif;color:var(--fg)}
+.howto p{margin:4px 0}
+.howto .hk{padding:1px 6px;border-radius:3px;color:#111}
+.howto .hk.s{background:#b9dcf5}
+.howto .hk.v{background:#c9eec0}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:16px}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+#article p{margin:0 0 1em;text-align:justify}
+/* highlighted passages: fixed colours (dark text) so they read well in both themes */
+mark{color:#111;border-radius:3px;cursor:pointer;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark[data-type="structure"]{background:#b9dcf5;box-shadow:inset 0 -2px #1f6fb2}
+mark[data-type="vocab"]{background:#c9eec0;box-shadow:inset 0 -2px #2f8a3a}
+mark.on{outline:2px solid #e08a1e}
+mark::after{content:attr(data-id);font:700 .6rem system-ui,sans-serif;vertical-align:super;margin-left:2px;color:#333}
+.legend{font:.85rem system-ui,sans-serif;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.legend span{padding:2px 8px;border-radius:4px;color:#111}
+.legend .s{background:#b9dcf5;box-shadow:inset 0 -2px #1f6fb2}
+.legend .v{background:#c9eec0;box-shadow:inset 0 -2px #2f8a3a}
+/* sentences: help cursor; highlighted structures (mark) keep the pointer and take priority */
+.sent{cursor:help}
+mark{cursor:pointer}
+#pop{position:fixed;z-index:50;max-width:380px;max-height:50vh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:.95rem/1.5 system-ui,sans-serif}
+#pop .x{float:right;padding:0 8px;line-height:1.3;font-size:1.1rem}
+#pop blockquote{margin:6px 0;font-family:Georgia,serif;font-style:italic;color:var(--muted)}
+#pop .fr,#pop .vi{margin:6px 0}
+#pop .vi{color:var(--muted)}
+#pop .terms{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+#pop .terms li{margin:3px 0}
+#notes{max-height:80vh;overflow:auto}
+@media (min-width:861px){#notes{position:sticky;top:12px;max-height:calc(100vh - 24px)}}
+.card{border-left:3px solid var(--accent);padding:6px 12px;margin:0 0 16px;border-radius:0 6px 6px 0;cursor:pointer}
+.card.on{background:var(--hl)}
+.tag{font:600 .72rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.card h3{margin:4px 0;font-size:1.05rem}
+.card blockquote{margin:6px 0;font-style:italic;color:var(--muted)}
+.card p{margin:4px 0}
+.lens{font-size:.95rem}
+.lens b{color:var(--accent)}
+.writer{max-width:1280px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar h2{font-size:1.2rem;margin:0 auto 0 0}
+button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button:hover:not(:disabled){background:var(--accent);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+#status{font:.85rem system-ui,sans-serif;color:var(--muted);flex-basis:100%}
+textarea{width:100%;min-height:260px;font:inherit;font-size:1.02rem;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);resize:vertical}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <div class="howto">
+    <p><b>Cách dùng :</b> đọc bài bên trái, bôi đậm các <span class="hk s">cấu trúc</span> và <span class="hk v">từ vựng</span> đã được phân tích, bấm vào chúng để xem ghi chú bên phải.</p>
+    <p>Bấm vào <b>một câu bất kỳ</b> để xem phiên bản tiếng Pháp đơn giản hơn và giải thích tiếng Việt (bấm vào vùng màu trước sẽ ưu tiên ghi chú).</p>
+    <p>Viết lại bài bằng lời của bạn ở cuối trang ; bài sẽ tự lưu vào thư mục chứa file HTML (Chrome/Edge, bấm « Choisir le dossier… »).</p>
+  </div>
+</header>
+<main>
+  <section class="panel" id="article" aria-label="Article"></section>
+  <aside class="panel" id="notes" aria-label="Notes"></aside>
+</main>
+<section class="writer">
+  <div class="bar">
+    <h2>Ma réécriture</h2>
+    <button id="link-btn">Choisir le dossier…</button>
+    <button id="dl-btn">Télécharger .txt</button>
+    <button id="prompt-btn">Copier le prompt de correction</button>
+    <span id="status"></span>
+  </div>
+  <textarea id="rewrite" placeholder="Réécrivez le texte avec vos propres mots…"></textarea>
+</section>
+
+<script id="lesson-data" type="application/json">{"id": "2026-12-breville-vues-voix", "title": "Les vues, la vie et les voix", "source": {"name": "Le Monde diplomatique", "section": "Mensuel décembre 2026", "date": "2026-12", "url": "https://www.monde-diplomatique.fr/2026/12/BREVILLE/70300"}, "level": "C1–C2", "article": "Quel rôle les réseaux sociaux ont-ils joué dans l’élection de M. Barack Obama en 2008, les « printemps arabes » en 2011, le mouvement des « gilets jaunes » en 2018 ? Le militantisme en ligne peut-il se substituer aux moyens d’action traditionnels ? Entre 2005 et 2023, les chercheurs ont consacré à ces questions pas moins de 6 700 études1. Mais de récentes élections aux États-Unis, au Brésil et en Serbie se dégage une leçon éclairante, quoique peu scientifique dans sa formulation : c’est dans la vie que ça se passe.\n\nLe scrutin américain de novembre 2026 a marqué la déroute des puissances numériques. Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force sur les réseaux sociaux. Ils pouvaient compter sur le soutien de M. Elon Musk, le patron de X, fort de ses 240 millions d’abonnés, sur celui des nouveaux propriétaires américains de TikTok et sur des algorithmes favorisant les contenus conservateurs. Quand les messages martelés en ligne se heurtent aux réalités matérielles, du prix de l’alimentation à celui de l’essence, leur portée reste limitée. Les millions de vues ne font pas les millions de voix.\n\nLa campagne victorieuse de M. Luiz Inácio Lula da Silva a livré un deuxième enseignement : la force des réseaux tient à leur capacité à susciter une mobilisation sur le terrain. Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique de près de onze millions de membres, réunis sur un canal WhatsApp pour contrer la propagande adverse. Mais les « soldats de Lula » étaient surtout invités à agir dans leur entourage immédiat, en convainquant un proche de voter pour lui, ou en organisant des rassemblements populaires et des covoiturages vers les bureaux de vote, avec l’aide notamment des organisations étudiantes, des associations de quartiers et des syndicats, qui disposaient du matériel et du savoir-faire nécessaires. Pour fonctionner, « une mobilisation numérique doit dépasser le cadre de l’écran et se traduire par des liens interpersonnels et des actions collectives », analyse la politiste Ana Paula Pellegrino2. En trois semaines, le président brésilien a renversé la tendance et gagné dix millions de voix.\n\nEn Serbie, enfin, le mouvement étudiant a montré qu’une mobilisation réussie exige proximité et persévérance. Après la tragédie de Novi Sad, en 2024, Instagram a certes servi à relayer les appels à manifester des étudiants. Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base. Souvent urbains, les jeunes militants se sont déplacés dans les petites villes et les campagnes pour discuter avec des électeurs moins acquis à leur cause. « Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts. Ils sont revenus, ils ont dormi chez l’habitant, ils ont mangé ce qu’on leur donnait, et ils ont écouté au moins autant qu’ils ont parlé », explique le sociologue Ivica Mladenović (Contretemps, 4 novembre 2026). La participation a bondi de 10 points par rapport aux précédentes élections législatives, et la Liste étudiante a réalisé une percée spectaculaire en zones rurales.\n\nLes outils numériques peuvent accroître la visibilité d’une cause ou amplifier une mobilisation. Mais la force d’un mouvement se construit dans les rencontres, les discussions, les débats, les repas partagés, les liens de confiance patiemment tissés. Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot.", "annotations": [{"id": 1, "type": "structure", "quote": "quoique peu scientifique dans sa formulation", "label": "« Quoique » + adjectif elliptique (concession)", "explanation": "« Quoique » introduit une concession. Le verbe être est sous-entendu (quoique [cela soit] peu scientifique…), ce qui permet à l’auteur d’admettre une réserve sans alourdir la phrase.", "syntax": "La richesse syntaxique : la subordonnée réduite à un groupe adjectival condense la réserve en quelques mots, et la principale garde toute sa force.", "lexical": "Les nuances lexicales : « peu scientifique » est une formule modeste, presque auto-critique ; « formulation » déplace la critique de la thèse vers la manière de la dire.", "reasoning": "L’articulation du raisonnement : la concession précède l’affirmation décisive (« c’est dans la vie que ça se passe »). Elle désamorce une objection avant de l’emporter."}, {"id": 2, "type": "structure", "quote": "c’est dans la vie que ça se passe", "label": "Phrase clivée (c’est… que) de mise en relief", "explanation": "Tour clivé : le complément de lieu « dans la vie » est isolé entre « c’est » et « que », pour être mis en valeur.", "syntax": "La richesse syntaxique : la structure détache le constituant important et produit un effet de sentence, presque de maxime.", "lexical": "Les nuances lexicales : « ça se passe » est familier et contraste avec le registre soutenu de la phrase ; le ton est celui de l’essayiste qui énonce une évidence.", "reasoning": "L’articulation du raisonnement : cette phrase clôt la discussion sur les élections et annonce le thème central, à savoir la mobilisation concrète plutôt que la visibilité en ligne."}, {"id": 3, "type": "structure", "quote": "Défaits à la Chambre des représentants et au Sénat, les républicains semblaient pourtant en position de force", "label": "Participe passé en tête + « pourtant » (concession)", "explanation": "Le participe passé « Défaits » ouvre une proposition au sens concessif : bien que battus, les républicains paraissaient forts. L’adverbe « pourtant » rend la concession explicite.", "syntax": "La richesse syntaxique : le participe condense un fait passé dans une subordonnée implicite, puis la principale fait basculer l’attention vers la contradiction.", "lexical": "Les nuances lexicales : « semblaient » (imparfait de « sembler ») marque une apparence démentie par les faits ; « position de force » est un cliché journalistique que l’auteur reprend à distance.", "reasoning": "L’articulation du raisonnement : la concession pose le paradoxe qui fonde l’argument : la puissance numérique ne garantit pas la victoire électorale."}, {"id": 4, "type": "structure", "quote": "Quand les messages martelés en ligne se heurtent aux réalités matérielles", "label": "Subordonnée temporelle + participe passé épithète (« martelés »)", "explanation": "« Quand » introduit une temporelle à valeur quasi conditionnelle (chaque fois que…). « Martelés » est un participe passé épithète qui fait entendre la répétition insistante des messages.", "syntax": "La richesse syntaxique : la métaphore du marteau est portée par un participe qui s’accorde avec le sujet ; la subordonnée pose le cadre avant le verbe « se heurtent », où le choc est présenté comme une collision.", "lexical": "Les nuances lexicales : « marteler » connote une insistance lourde, parfois propagandiste ; « réalités matérielles » oppose le concret à l’abstraction des images.", "reasoning": "L’articulation du raisonnement : la subordonnée pose la condition de l’échec (la confrontation au réel), qui explique la phrase suivante, « leur portée reste limitée »."}, {"id": 5, "type": "structure", "quote": "Pour combler son retard entre les deux tours, le président sortant s’est appuyé sur une armée numérique", "label": "Infinitif de but + image militaire (« armée numérique »)", "explanation": "L’infinitif « combler » exprime le but de l’action ; la construction place l’enjeu avant le sujet. « Armée numérique » transpose le vocabulaire militaire aux militants en ligne.", "syntax": "La richesse syntaxique : « pour » + infinitif permet d’insérer un complément de but avant l’action principale, ce qui crée une attente qui se résout dans la principale.", "lexical": "Les nuances lexicales : « combler » métaphorise le retard comme un trou à remplir ; « armée » suggère une discipline mobilisée, avec une légère ironie.", "reasoning": "L’articulation du raisonnement : le but (rattraper un retard) justifie la description du moyen, que la phrase suivante nuance : les militants « étaient surtout invités à agir dans leur entourage »."}, {"id": 6, "type": "structure", "quote": "Ils ne sont pas venus une fois, entre deux meetings, distribuer des tracts", "label": "« Ne… pas une fois » : négation emphatique, discours rapporté", "explanation": "« Pas une fois » renforce la négation : « jamais une seule fois ». L’incise « entre deux meetings » oppose par contraste un militantisme sporadique à la présence durable.", "syntax": "La richesse syntaxique : l’infinitif « distribuer » complète le verbe de mouvement « venir » (venir + infinitif = but) ; l’incise rythme la phrase et en fait une image.", "lexical": "Les nuances lexicales : « meetings » et « tracts » sont des termes de la vie militante, et le registre oral imite la parole du sociologue cité.", "reasoning": "L’articulation du raisonnement : la négation sert de repoussoir à la phrase suivante « Ils sont revenus » ; le contraste une fois / revenir fonde l’idée de durée."}, {"id": 7, "type": "structure", "quote": "Mais c’est dans les salles paroissiales, les cours d’immeuble, les parcs publics où ils ont organisé des milliers d’assemblées qu’ils ont élargi leur base", "label": "Phrase clivée avec relative locative « où »", "explanation": "Même tour clivé, avec un complément de lieu énuméré (trois lieux). « Où » introduit la relative de lieu, et « qu’ils » reprend le sujet dans la seconde partie du clivage.", "syntax": "La richesse syntaxique : l’énumération suivie d’une relative puis du clivage fait monter la tension jusqu’au verbe final ; la longueur de la phrase imite l’accumulation des assemblées.", "lexical": "Les nuances lexicales : « salles paroissiales » et « cours d’immeuble » sont des lieux banals, presque prosaïques, opposés au virtuel des réseaux ; « élargir leur base » est un terme de l’organisation politique.", "reasoning": "L’articulation du raisonnement : le « mais » pivote contre la phrase précédente (« Instagram a certes servi… ») et déplace le centre de gravité de l’argument, du réseau vers le terrain."}, {"id": 8, "type": "structure", "quote": "Aussi anciens que l’humanité, ces réseaux sociaux-là n’ont pas dit leur dernier mot", "label": "Attribut antéposé « aussi… que » (tour littéraire)", "explanation": "L’attribut « aussi anciens que l’humanité » est placé en tête de phrase, avant le sujet : les réseaux sociaux ne sont pas nouveaux, ils sont aussi vieux que l’humanité.", "syntax": "La richesse syntaxique : l’antéposition détache le sujet et oblige le lecteur à attendre le nom ; la phrase se referme sur une formule idiomatique (« n’ont pas dit leur dernier mot »).", "lexical": "Les nuances lexicales : le démonstratif renforcé « -là » reprend ironiquement l’idée de nouveauté ; « n’ont pas dit leur dernier mot » évoque une lutte qui continue.", "reasoning": "L’articulation du raisonnement : la chute reprend la thèse de l’article : les outils numériques amplifient une mobilisation, mais ce qui fait sa force lui est antérieur."}, {"id": 9, "type": "vocab", "quote": "déroute des puissances numériques", "label": "« Déroute » : défaite totale et désordonnée", "explanation": "Au sens propre, la débandade d’une armée ; ici, la défaite complète de camps politiques. Le mot est plus fort que « défaite » : il suggère la fuite.", "example": "Après la déroute de l’équipe, le public quitta le stade en silence."}, {"id": 10, "type": "vocab", "quote": "leur portée reste limitée", "label": "« Portée » au sens figuré : impact, influence", "explanation": "Au sens propre, la distance qu’atteint un projectile ; par extension, l’effet réel d’un message ou d’un geste. Le sens varie avec le contexte (la portée d’une loi, d’un geste).", "example": "La portée de cette décision dépasse largement le cadre local."}, {"id": 11, "type": "vocab", "quote": "pas moins de", "label": "Locution d’insistance « pas moins de » + quantité", "explanation": "Signale un nombre plus élevé qu’on ne l’attend, avec une nuance de surprise. Ici, plus de 6 700 études : le chiffre souligne l’ampleur du champ de recherche.", "example": "Le rapport compte pas moins de deux cents pages."}, {"id": 12, "type": "vocab", "quote": "Les millions de vues ne font pas les millions de voix", "label": "Jeu de mots et antithèse (vues / voix)", "explanation": "Paronomase : « vues » et « voix » se répondent par leur homophonie. La formule oppose la visibilité numérique (des vues) à l’expression politique (des voix, au sens des suffrages).", "example": "Beaucoup de clics ne font pas forcément beaucoup d’électeurs."}], "help": {}}</script>
+
+<script>
+(() => {
+'use strict';
+
+const DATA = JSON.parse(document.getElementById('lesson-data').textContent);
+const ARTICLE = DATA.article || '';
+const ANN = DATA.annotations || [];
+const FILE = `rewrite-${DATA.id}.txt`;
+const EXPLAIN_IN = 'Vietnamese';
+const LENS = {syntax: 'La richesse syntaxique', lexical: 'Les nuances lexicales', reasoning: "L'articulation du raisonnement"};
+const $ = id => document.getElementById(id);
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) n.append(k);
+  return n;
+}
+
+/* ---------- header ---------- */
+function renderHeader() {
+  const src = DATA.source || {};
+  document.title = DATA.title || 'Atelier d\'écriture';
+  $('title').textContent = DATA.title || '';
+  const m = $('meta');
+  m.textContent = [src.name, src.section, src.date, DATA.level].filter(Boolean).join(' · ');
+  if (src.url) m.append(' · ', el('a', {href: src.url, target: '_blank', rel: 'noopener'}, 'source'));
+}
+
+/* sentence rule: must stay identical to SPLIT in build.py */
+const SENT_RE = /(?<=[.!?…])(?<![MDJ]\.)\s+|(?<=[.!?…]»)\s+/g;
+function sentenceSpans(paras) {
+  const out = []; let off = 0;
+  for (const p of paras) {
+    let start = off;
+    SENT_RE.lastIndex = 0;
+    let m;
+    while ((m = SENT_RE.exec(p)) !== null) {
+      const end = off + m.index;
+      if (end > start) out.push([start, end]);
+      start = off + m.index + m[0].length;
+    }
+    if (off + p.length > start) out.push([start, off + p.length]);
+    off += p.length + 2;
+  }
+  return out;
+}
+
+/* ---------- article with highlights ---------- */
+function renderArticle() {
+  const box = $('article');
+  box.textContent = '';
+  box.append(el('div', {class: 'legend'},
+    el('span', {class: 's'}, 'Structure'), el('span', {class: 'v'}, 'Vocabulaire'),
+    ' · passage surligné : sa note · autre phrase : explication simple'));
+  const paras = ARTICLE.split(/\n\s*\n/).filter(p => p.trim());
+  const full = paras.join('\n\n');
+
+  const ranges = [];
+  for (const a of ANN) {
+    if (!a.quote) continue;
+    const s = full.indexOf(a.quote);
+    if (s < 0) continue;
+    const e = s + a.quote.length;
+    if (ranges.some(r => s < r.e && e > r.s)) continue; // overlap: keep first, note still listed
+    ranges.push({s, e, id: a.id, type: a.type});
+  }
+  ranges.sort((x, y) => x.s - y.s);
+
+  // one <span class="sent"> per sentence (click = popup); highlights sit inside and take priority
+  const sents = sentenceSpans(paras);
+  const paraStarts = [];
+  { let o = 0; for (const p of paras) { paraStarts.push(o); o += p.length + 2; } }
+  let pi = -1, curPara = -2, node = null;
+  sents.forEach(([s0, e0], i) => {
+    while (pi + 1 < paraStarts.length && paraStarts[pi + 1] <= s0) pi++;
+    if (pi !== curPara) { node = el('p'); box.append(node); curPara = pi; }
+    const span = el('span', {class: 'sent', 'data-sid': i});
+    let cur = s0;
+    for (const r of ranges) {
+      if (r.e <= s0 || r.s >= e0) continue;
+      const s = Math.max(r.s, s0), e = Math.min(r.e, e0);
+      if (s > cur) span.append(full.slice(cur, s));
+      span.append(el('mark', {'data-id': r.id, 'data-type': r.type}, full.slice(s, e)));
+      cur = e;
+    }
+    if (cur < e0) span.append(full.slice(cur, e0));
+    node.append(span, ' ');
+  });
+}
+
+/* ---------- notes ---------- */
+function renderNotes() {
+  const box = $('notes');
+  box.textContent = '';
+  box.append(el('div', {class: 'tag'}, `Notes · ${ANN.length} point${ANN.length > 1 ? 's' : ''}`));
+  for (const a of ANN) {
+    const card = el('div', {class: 'card', id: 'note-' + a.id, 'data-id': a.id});
+    card.append(el('div', {class: 'tag'}, a.type === 'structure' ? 'Structure' : 'Vocabulaire'));
+    card.append(el('h3', {}, a.label || ''));
+    if (a.quote) card.append(el('blockquote', {}, a.quote));
+    if (a.explanation) card.append(el('p', {}, a.explanation));
+    for (const k of Object.keys(LENS)) {
+      if (a[k]) card.append(el('p', {class: 'lens'}, a[k])); // text already starts with its lens label
+    }
+    if (a.example) card.append(el('p', {class: 'lens'}, el('b', {}, 'Exemple — '), a.example));
+    box.append(card);
+  }
+}
+
+function select(id) {
+  document.querySelectorAll('mark.on, .card.on').forEach(n => n.classList.remove('on'));
+  const mk = document.querySelector(`mark[data-id="${CSS.escape(String(id))}"]`);
+  const cd = document.getElementById('note-' + id);
+  if (mk) mk.classList.add('on');
+  if (cd) cd.classList.add('on');
+}
+
+/* ---------- sentence popup (plain-language help) ---------- */
+const pop = el('div', {id: 'pop', role: 'dialog', 'aria-live': 'polite', hidden: ''});
+document.body.append(pop);
+function hidePop() { pop.hidden = true; }
+function showPop(span, ev) {
+  const h = (DATA.help || {})[span.dataset.sid];
+  pop.textContent = '';
+  pop.append(el('button', {class: 'x', type: 'button', 'aria-label': 'Fermer'}, '×'));
+  pop.append(el('div', {class: 'tag'}, 'Phrase'), el('blockquote', {}, span.textContent));
+  if (h) {
+    pop.append(el('p', {class: 'fr'}, el('b', {}, 'En plus simple : '), h.fr));
+    pop.append(el('p', {class: 'vi'}, el('b', {}, 'Giải thích : '), h.vi));
+    if (h.terms && h.terms.length) {
+      const ul = el('ul', {class: 'terms'});
+      for (const t of h.terms) ul.append(el('li', {}, el('b', {}, t.term + ' = '), t.vi));
+      pop.append(el('p', {class: 'tag'}, 'Từ khóa'), ul);
+    }
+  } else {
+    pop.append(el('p', {class: 'vi'}, 'Chưa có giải thích cho câu này.'));
+  }
+  pop.hidden = false;
+  const W = pop.offsetWidth, H = pop.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 18;
+  if (x + W > innerWidth - 8) x = Math.max(8, ev.clientX - W - 14);
+  if (y + H > innerHeight - 8) y = Math.max(8, ev.clientY - H - 14);
+  pop.style.left = x + 'px';
+  pop.style.top = y + 'px';
+}
+pop.addEventListener('click', e => { if (e.target.closest('.x')) hidePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
+document.addEventListener('click', e => {
+  if (!pop.hidden && !e.target.closest('#pop') && !e.target.closest('#article')) hidePop();
+});
+
+$('article').addEventListener('click', e => {
+  const m = e.target.closest('mark');
+  if (m) { // structure highlight has priority: open its note, no sentence popup
+    hidePop();
+    select(m.dataset.id);
+    document.getElementById('note-' + m.dataset.id)?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    return;
+  }
+  const s = e.target.closest('.sent');
+  if (!s || getSelection().toString().trim()) { hidePop(); return; } // a text-selection drag is not a click
+  showPop(s, e);
+});
+$('notes').addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (!c) return;
+  select(c.dataset.id);
+  document.querySelector(`mark[data-id="${CSS.escape(String(c.dataset.id))}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'});
+});
+
+/* ---------- storage: folder next to the HTML ---------- */
+const FS = 'showDirectoryPicker' in window;
+const ta = $('rewrite'), st = $('status'), linkBtn = $('link-btn');
+const DBKEY = 'dir:' + DATA.id;
+const LSKEY = 'draft:' + DATA.id;
+let dir = null, fh = null, ready = false, pending = null, flushing = false;
+
+const say = msg => { st.textContent = msg; };
+
+function lsGet() { try { return localStorage.getItem(LSKEY); } catch { return null; } }
+function lsSet(v) { try { localStorage.setItem(LSKEY, v); } catch {} }
+
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('french-writing', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function kvGet(k) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const q = db.transaction('kv').objectStore('kv').get(k);
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  });
+}
+async function kvSet(k, v) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const t = db.transaction('kv', 'readwrite');
+    t.objectStore('kv').put(v, k);
+    t.oncomplete = () => res();
+    t.onerror = () => rej(t.error);
+  });
+}
+
+function setLinkUI(state) {
+  linkBtn.disabled = !FS;
+  linkBtn.dataset.state = state;
+  linkBtn.textContent = state === 'linked' ? 'Dossier lié ✓ (changer…)'
+    : state === 'reconnect' ? 'Reconnecter le dossier'
+    : 'Choisir le dossier…';
+}
+
+async function loadFromFolder() {
+  try {
+    fh = await dir.getFileHandle(FILE);
+    ta.value = await (await fh.getFile()).text();
+  } catch {
+    fh = null; // file not created yet
+  }
+}
+
+async function attachFolder(d) {
+  dir = d;
+  ready = true;
+  await loadFromFolder();
+  if (!fh && ta.value) queueSave(ta.value); // create file from local draft
+  setLinkUI('linked');
+  say(`Dossier : « ${dir.name} » — fichier ${FILE}`);
+}
+
+async function restore() {
+  if (!FS) {
+    setLinkUI('none');
+    say('Navigateur sans accès au dossier (utilisez Chrome ou Edge). Brouillon gardé dans ce navigateur.');
+    return;
+  }
+  try {
+    const h = await kvGet(DBKEY);
+    if (!h) return setLinkUI('choose');
+    if ((await h.queryPermission({mode: 'readwrite'})) === 'granted') return attachFolder(h);
+    dir = h;
+    setLinkUI('reconnect');
+    say('Cliquez « Reconnecter le dossier » pour reprendre l\'enregistrement.');
+  } catch {
+    setLinkUI('choose');
+  }
+}
+
+linkBtn.addEventListener('click', async () => {
+  try {
+    if (linkBtn.dataset.state === 'reconnect') {
+      if ((await dir.requestPermission({mode: 'readwrite'})) !== 'granted') return say('Permission refusée.');
+      return attachFolder(dir);
+    }
+    const d = await showDirectoryPicker({mode: 'readwrite', id: 'french-writing'});
+    await kvSet(DBKEY, d);
+    await attachFolder(d);
+  } catch (e) {
+    if (e.name !== 'AbortError') say('Erreur : ' + e.message);
+  }
+});
+
+/* Every change is written immediately; writes are serialized so the last text always wins. */
+function queueSave(text) {
+  pending = text;
+  if (!flushing) { flushing = true; flush(); }
+}
+async function flush() {
+  while (pending !== null) {
+    const text = pending;
+    pending = null;
+    try {
+      fh = fh || await dir.getFileHandle(FILE, {create: true});
+      const w = await fh.createWritable();
+      await w.write(text);
+      await w.close();
+      say(`Enregistré ${new Date().toLocaleTimeString('fr-FR')} → ${FILE}`);
+    } catch (e) {
+      say('Erreur d\'écriture : ' + e.message);
+    }
+  }
+  flushing = false;
+}
+
+ta.addEventListener('input', () => {
+  lsSet(ta.value);
+  if (!ready) {
+    say(FS ? 'Brouillon local. Cliquez « Choisir le dossier » pour l\'enregistrer en fichier.'
+           : 'Brouillon local (navigateur sans accès au dossier).');
+    return;
+  }
+  queueSave(ta.value);
+});
+
+$('dl-btn').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([ta.value], {type: 'text/plain;charset=utf-8'}));
+  const a = el('a', {href: url, download: FILE});
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+/* ---------- correction prompt ---------- */
+function buildPrompt() {
+  const mine = ta.value.trim() || '(empty)';
+  const points = ANN.map(a => `- [${a.type === 'structure' ? 'structure' : 'vocabulaire'}] « ${a.quote} » — ${a.label || ''}`).join('\n');
+  return [
+    'You are a demanding French writing coach for a learner aiming at C1–C2.',
+    '',
+    'Below: (1) an original French press article excerpt, (2) the points I want to practise, (3) my own rewrite of the excerpt.',
+    '',
+    'Please:',
+    '1. Correct every error in my rewrite (grammar, agreement, tense and mood, prepositions, spelling, punctuation, register). For each: original → corrected, plus a short explanation in ' + EXPLAIN_IN + '.',
+    '2. For each point to practise, say whether I used it correctly and naturally, and what I did well.',
+    '3. Propose ONE improved version of my rewrite in polished, journalistic French. Keep the meaning of the original; do not add facts.',
+    '4. Briefly comment on three things: syntactic richness, lexical nuance, and the articulation of the argument.',
+    '',
+    'Explanations in ' + EXPLAIN_IN + '; examples in French.',
+    '',
+    '## Original article',
+    '<<<',
+    ARTICLE,
+    '>>>',
+    '',
+    '## Points to practise',
+    points || '(none)',
+    '',
+    '## My rewrite',
+    '<<<',
+    mine,
+    '>>>',
+  ].join('\n');
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const t = el('textarea');
+    t.value = text;
+    document.body.append(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+}
+
+$('prompt-btn').addEventListener('click', async () => {
+  await copyText(buildPrompt());
+  say('Prompt copié — collez-le dans n\'importe quel chatbot.');
+});
+
+/* ---------- init ---------- */
+renderHeader();
+renderArticle();
+renderNotes();
+ta.value = lsGet() || '';
+setLinkUI('choose');
+restore();
+})();
+</script>
+</body>
+</html>

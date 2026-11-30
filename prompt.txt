@@ -1,0 +1,33 @@
+   tạo một skill Claude và Opencode  (viết tiếng Anh) học viết tiếng Pháp, làm các việc sau:
+
+  tạo một file html (one page only, javscript must be in the html) với nội dung là các bài viết và chủ đề tìm trên trang liệt kê trong context
+
+  chọn ra các cấu trúc phức tạp và từ vựng khó, giải thích tường tận, giải thích đâu là la richesse syntaxique, les nuances lexicales et l'articulation du raisonnement trong từng cấu trúc
+  
+  highlight những từ và cấu trúc được phân tích
+
+  cấu trúc file html: bên trái là bài viết, bên phải là nhận xét và giải thích
+
+  phía dưới là một input area cho phép người đọc viết lại bài viết của mình, bất kỳ thay đổi nào đều được ghi lại ngay lập tức dưới dạng một file text trong thư mục của file html
+
+  Phía dưới có một button cho phép generate vào clipboard một prompt cho phép người dùng dán vào một cửa sổ chat bất kỳ trang web nào giống chatGPT, nó cũng sẽ sửa lỗi và đề xuất cách viết
+  lại cho hay
+
+  Prompt như vậy phải chứa bài viết gốc, cùng các cấu trúc hay cần phải viết lại được
+  
+  tránh các bài có paywall
+  
+  
+  tạo file mẫu cho skill hoặc làm bất cứ thứ gì để tiết kiệm tokens
+  
+  nếu chưa đủ 2000 từ thì có thể tìm nhiều bài
+
+
+lưu links đã đọc vào một file text, dùng lện để kiểm tra tránh trung lặp, không đọc file trực tiếp file để tiết kiệm token
+
+mỗi câu khi ấn chuột vào đều có giải thích lại bằng ngôn ngữ dễ hiểu hơn trong một popup, khi con chuột đi qua sẽ bị thay cursor, nếu câu chứa cấu trúc hay thì vùng cấu trúc highlight vẫn được ưu tiên, nếu chuột không ở trong vùng đấy thì sẽ cho phép popup
+
+
+Context:
+
+
